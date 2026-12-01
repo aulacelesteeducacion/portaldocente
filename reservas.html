@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Reserva tu puesto 2027 · Aula Celeste</title>
-<meta name="description" content="Reserva tu puesto de acompañamiento docente para 2027 en Aula Celeste: portafolio, ECEP y orientación individual.">
+<title>Solicita tu puesto 2027 · Aula Celeste</title>
+<meta name="description" content="Solicita tu puesto de acompañamiento docente para 2027 en Aula Celeste: portafolio, ECEP y orientación individual.">
 <meta name="theme-color" content="#fbf7f2">
 <style>
   :root{
@@ -104,7 +104,7 @@
 
 <main>
   <section class="hero">
-    <h1>Reserva tu puesto 2027</h1>
+    <h1>Solicita tu puesto 2027</h1>
     <p class="sub">Acompañamiento docente · Aula Celeste</p>
     <p class="lead">Estamos abriendo los puestos de acompañamiento para 2027. Solicita tu puesto sin pago. Te contactaremos para confirmar disponibilidad y coordinar los primeros pasos.</p>
   </section>
@@ -121,15 +121,15 @@
   </section>
 
   <ol class="pasos" aria-label="Cómo funciona">
-    <li><span class="n">1</span><b>Dejas tus datos</b><span>Completas el formulario en menos de dos minutos. Reservar no requiere pago.</span></li>
+    <li><span class="n">1</span><b>Dejas tus datos</b><span>Completas el formulario en menos de dos minutos. Solicitar un puesto no requiere pago.</span></li>
     <li><span class="n">2</span><b>Te escribimos</b><span>Te contactamos por WhatsApp o correo para confirmar tu puesto y conversar tu caso.</span></li>
     <li><span class="n">3</span><b>Partimos con calma</b><span>Coordinamos juntos fechas y primeros pasos, con tiempo y sin apuros.</span></li>
   </ol>
 
   <div id="avisoCerrado" class="oculto">
-    <div class="barra-seccion">Las reservas están cerradas por ahora</div>
+    <div class="barra-seccion">Las solicitudes están cerradas por ahora</div>
     <div class="aviso-estado">
-      <p>Por el momento no estamos recibiendo nuevas reservas desde esta página. Si quieres que conversemos, escríbenos y te contamos qué alternativas hay.</p>
+      <p>Por el momento no estamos recibiendo nuevas solicitudes desde esta página. Si quieres que conversemos, escríbenos y te contamos qué alternativas hay.</p>
       <a class="btn-wa" id="waCerrado" href="#" target="_blank" rel="noopener">Escribir por WhatsApp</a>
     </div>
   </div>
@@ -194,11 +194,12 @@
       <div class="campo" id="campoConsent">
         <label class="consent" for="consentimiento" style="font-weight:400;color:var(--ink)">
           <input type="checkbox" id="consentimiento" name="consentimiento">
-          <span>Acepto que Aula Celeste use estos datos para contactarme por esta reserva. Más información en la <a href="privacidad-reservas.html" target="_blank" rel="noopener">política de privacidad</a>.</span>
+          <span>Acepto que Aula Celeste use estos datos para contactarme por esta solicitud. Más información en la <a href="privacidad-reservas.html" target="_blank" rel="noopener">información sobre privacidad</a>.</span>
         </label>
         <div class="msg-campo">Para continuar, acepta el uso de tus datos.</div>
       </div>
 
+      <div id="turnstileBox" style="margin:12px 0"></div>
       <button type="submit" class="principal" id="btnEnviar">Solicitar mi puesto</button>
     </form>
   </div>
@@ -213,7 +214,7 @@
     </div>
   </div>
 
-  <p style="text-align:center"><a href="simulador-tramos.html">Simulador de tramos</a> · <a href="recursos.html">Biblioteca gratuita</a></p><p class="legal">Aula Celeste es un servicio independiente, sin vínculo con el CPEIP ni con el Mineduc. La asesoría no garantiza resultados en evaluaciones oficiales. Reservar un puesto no requiere pago.</p>
+  <p style="text-align:center"><a href="simulador-tramos.html">Simulador de tramos</a> · <a href="recursos.html">Biblioteca gratuita</a></p><p class="legal">Aula Celeste es un servicio independiente, sin vínculo con el CPEIP ni con el Mineduc. La asesoría no garantiza resultados en evaluaciones oficiales. Solicitar un puesto no requiere pago.</p>
 </main>
 
 <footer><b>Aula Celeste · Tu apoyo en educación</b> · aulaceleste.cl · WhatsApp +56 9 3016 6077</footer>
@@ -225,8 +226,9 @@
   /* ===== CONFIGURACIÓN =====
      Pega aquí la URL de la aplicación web de Google (termina en /exec).
      Mientras esté vacía, el formulario funciona en "modo WhatsApp":
-     arma el mensaje y lo abre, pero no registra la reserva en la planilla. */
+     arma el mensaje y lo abre, pero no registra la solicitud en la planilla. */
   var API_URL = '';
+  var TURNSTILE_SITEKEY = ''; // Activar únicamente junto con TURNSTILE_SECRET en el servidor.
   var WHATSAPP_NUM = '56930166077';
 
   var $ = function(id){ return document.getElementById(id); };
@@ -247,8 +249,8 @@
     etiqueta.className = 'estado';
 
     if (!d.abiertas){
-      $('cuposNum').textContent = 'Reservas cerradas';
-      $('cuposTxt').textContent = 'Por ahora no estamos recibiendo nuevas reservas.';
+      $('cuposNum').textContent = 'Solicitudes cerradas';
+      $('cuposTxt').textContent = 'Por ahora no estamos recibiendo nuevas solicitudes.';
       $('cuposRelleno').style.width = '100%';
       cont.classList.add('lleno');
       etiqueta.classList.add('cerrado'); etiqueta.textContent = 'Cerradas';
@@ -261,7 +263,7 @@
 
     if (d.disponibles <= 0){
       $('cuposNum').textContent = 'Puestos completos';
-      $('cuposTxt').textContent = 'Los ' + d.total + ' puestos de 2027 están asignados o pendientes de confirmación. Puedes anotarte en la lista de espera.';
+      $('cuposTxt').textContent = 'Los ' + d.total + ' puestos de 2027 ya están confirmados. Puedes anotarte en la lista de espera.';
       cont.classList.add('lleno');
       etiqueta.classList.add('lleno'); etiqueta.textContent = 'Lista de espera disponible';
     } else {
@@ -269,7 +271,7 @@
       $('cuposTxt').textContent = 'De un total de ' + d.total + ' puestos para 2027.';
       var poco = d.disponibles <= Math.max(3, Math.ceil(d.total * 0.2));
       if (poco){ cont.classList.add('poco'); etiqueta.classList.add('poco'); etiqueta.textContent = 'Quedan pocos'; }
-      else { etiqueta.classList.add('ok'); etiqueta.textContent = 'Reservas abiertas'; }
+      else { etiqueta.classList.add('ok'); etiqueta.textContent = 'Solicitudes abiertas'; }
     }
   }
 
@@ -334,12 +336,13 @@
       nombre: $('nombre').value.trim(), correo: $('correo').value.trim(), whatsapp: $('whatsapp').value.trim(),
       nivel: $('nivel').value, asignatura: $('asignatura').value.trim(), tramo: $('tramo').value,
       servicio: $('servicio').value, comentario: $('comentario').value.trim(),
-      consentimiento: $('consentimiento').checked, versionConsentimiento:'2026-12-01-v1', sitio_web: $('sitio_web').value
+      consentimiento: $('consentimiento').checked, versionConsentimiento:'2026-12-01-v1', sitio_web: $('sitio_web').value,
+      turnstileToken: (window.turnstile && TURNSTILE_SITEKEY) ? (window.turnstile.getResponse() || '') : ''
     };
   }
 
   function textoWhatsApp(d){
-    return 'Hola, quiero reservar mi puesto 2027 en Aula Celeste.\n' +
+    return 'Hola, quiero solicitar un puesto 2027 en Aula Celeste.\n' +
       'Nombre: ' + d.nombre + '\nNivel: ' + d.nivel +
       (d.asignatura ? '\nAsignatura: ' + d.asignatura : '') +
       (d.tramo ? '\nTramo actual: ' + d.tramo : '') +
@@ -356,16 +359,16 @@
       titulo = 'Ya tenemos tu solicitud, ' + primer;
       texto = r.estado === 'Lista de espera'
         ? 'Con este correo ya estás en la lista de espera. Te escribiremos apenas se libere un cupo.'
-        : 'Con este correo ya hay un puesto registrado. Pronto nos pondremos en contacto contigo.';
+        : 'Con este correo ya hay una solicitud registrada. Pronto nos pondremos en contacto contigo para confirmarla.';
     } else if (r && r.estado === 'Lista de espera'){
       titulo = 'Quedaste en lista de espera, ' + primer;
       texto = 'Los puestos de 2027 están completos. Te escribiremos por correo o WhatsApp apenas se libere un cupo.';
     } else if (r){
-      titulo = '¡Tu puesto quedó registrado, ' + primer + '!';
-      texto = 'Nos pondremos en contacto contigo para confirmarlo y coordinar los primeros pasos. ';
+      titulo = '¡Recibimos tu solicitud, ' + primer + '!';
+      texto = 'Tu puesto aún no está confirmado: nos pondremos en contacto contigo para confirmarlo y coordinar los primeros pasos. ';
     } else {
       titulo = 'Último paso, ' + primer;
-      texto = 'Toca el botón de WhatsApp para enviarnos tus datos. Así podemos confirmar tu puesto.';
+      texto = 'Toca el botón de WhatsApp para enviarnos tus datos. Así podemos recibir tu solicitud y confirmar tu puesto.';
     }
     $('exitoTitulo').textContent = titulo;
     $('exitoTexto').textContent = texto + (r && r.codigo ? ' Código: ' + r.codigo + '.' : '') + (r && r.correoEnviado ? ' Te enviamos un correo con el resumen.' : '');
@@ -386,10 +389,11 @@
 
     if (modoWhatsApp){
       mostrarExito(d, null);
-      window.open(waLink(textoWhatsApp(d)), '_blank', 'noopener');
+      // La persona revisa y envía el mensaje mediante el botón de WhatsApp.
       return;
     }
 
+    if (TURNSTILE_SITEKEY && !d.turnstileToken){ mostrarError('Completa la verificación de seguridad antes de enviar.'); return; }
     var btn = $('btnEnviar'), textoBtn = btn.textContent;
     btn.disabled = true; btn.textContent = 'Enviando…';
 
@@ -411,16 +415,23 @@
           estadoCupos.cargado = true; estadoCupos.abiertas = false;
           pintarCupos(estadoCupos); aplicarEstado();
         } else {
-          throw new Error((r && r.error) || 'error');
+          var ex = new Error((r && r.error) || 'error'); ex.servidor = !!(r && r.error); throw ex;
         }
       })
       .catch(function(err){
         clearTimeout(t);
         btn.disabled = false; btn.textContent = textoBtn;
-        mostrarError('No pudimos registrar tu reserva en este momento. Inténtalo de nuevo o escríbenos por WhatsApp al +56 9 3016 6077.');
+        if (window.turnstile && TURNSTILE_SITEKEY){ try { window.turnstile.reset(); } catch (x) {} }
+        mostrarError((err && err.servidor) ? err.message : 'No pudimos registrar tu solicitud en este momento. Inténtalo de nuevo o escríbenos por WhatsApp al +56 9 3016 6077.');
       });
   });
 
+  if (TURNSTILE_SITEKEY && !modoWhatsApp){
+    window.onTurnstileListo = function(){ window.turnstile.render('#turnstileBox', { sitekey: TURNSTILE_SITEKEY, language: 'es' }); };
+    var ts = document.createElement('script');
+    ts.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onTurnstileListo&render=explicit';
+    ts.async = true; ts.defer = true; document.head.appendChild(ts);
+  }
   cargarCupos();
 })();
 </script>
