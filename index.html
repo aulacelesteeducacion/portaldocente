@@ -509,7 +509,36 @@ main.container>.topbar:first-child{display:none!important}
  main.container{padding-bottom:70px}
 }
 </style>
-</head>
+<link rel="stylesheet" href="https://aulaceleste.cl/assets/site-chrome.css?v=6"><style id="ac-portal-unified-v1">
+body{--bg:#f5f9fb;--text:#17395f;--text-soft:#536b80;--blue:#176a7e;--blue-soft:#eaf7fb;--blue-border:#cce5ed;--line:#dbe7ec;--line-strong:#c8dce6;--shadow:0 7px 24px #17395f0b;background:radial-gradient(ellipse at 50% 0,#e6f5fa,transparent 55%),var(--bg)}
+body .ac-hero{padding:35px 0 76px}body .ac-hero h1{font-size:clamp(34px,5vw,55px)}body .ac-pull{margin-top:-40px}
+body #view-login{border-radius:22px;box-shadow:0 16px 45px #17395f16;border-top:4px solid #54bfd9}
+body #view-login .login-head h1{font-family:Poppins,Inter,sans-serif;letter-spacing:-.035em}
+body .btn-primary{background:linear-gradient(135deg,#17395f,#176a7e);color:white;box-shadow:0 5px 16px #17395f1a}
+body .btn:active{transform:scale(.98)}body .btn{transition:transform .16s,box-shadow .2s}
+body.ac-portal-inside .ac-hero,body.ac-portal-inside main>.topbar{display:none}
+body.ac-portal-inside .ac-pull{margin-top:0;padding-top:16px}
+body .portal-shell,body .admin-shell{border:0;background:transparent;box-shadow:none;padding:8px 0}
+body .portal-shell>.topbar,body .admin-shell>.topbar{border-radius:18px;background:linear-gradient(135deg,#102a4f,#205c78);padding:18px;color:#fff}
+body .portal-shell>.topbar .brand-title,body .admin-shell>.topbar .brand-title,body .portal-shell>.topbar .brand-title span,body .admin-shell>.topbar .brand-title span{color:white!important}
+body .portal-shell>.topbar .brand-sub{color:#d5e9f1}body .portal-shell>.topbar .btn,body .admin-shell>.topbar .btn{background:#fff;color:#17395f}
+body .deadline-card{background:linear-gradient(150deg,#fff,#eef8fb);border:1px solid #cde5ed;box-shadow:0 6px 20px #17395f0a}
+body .deadline-card.ac-cycle-ended .countdown{display:none}body .deadline-card.ac-cycle-ended .deadline-title{font-size:.95rem}
+body .portal-summary .stat-card,body .gestion-kpis .stat-card,body .module-card{border:1px solid #dbe7ec;border-top:3px solid #54bfd9;box-shadow:0 5px 17px #17395f0b;border-radius:16px}
+body .portal-summary .stat-card:nth-child(2),body .module-card:nth-child(2){border-top-color:#f2c14e}body .portal-summary .stat-card:nth-child(3),body .module-card:nth-child(3){border-top-color:#63b69e}
+body .progress-bar{background:linear-gradient(90deg,#176a7e,#54bfd9);transition:width .75s cubic-bezier(.18,.8,.25,1)}
+.ac-portal-sections{display:flex;gap:7px;margin:18px 0 8px;background:#e6f0f6;border-radius:13px;padding:5px}
+.ac-portal-sections button{flex:1;min-height:44px;border:0;background:transparent;color:#17395f;font:700 .85rem Inter,sans-serif;border-radius:10px;cursor:pointer}
+.ac-portal-sections button[aria-pressed=true]{background:#17395f;color:#fff;box-shadow:0 3px 9px #17395f20}
+.ac-portal-sections[hidden],#view-portal [data-portal-section][hidden]{display:none!important}
+body .gestion-tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:8px;scrollbar-width:thin}
+body .gestion-tab{flex:none;min-height:44px;white-space:nowrap}
+body .gestion-tab.active{background:#17395f;border-color:#17395f}
+body .ac-portal-motion{animation:acPortalEnter .65s cubic-bezier(.18,.8,.25,1) both}
+@keyframes acPortalEnter{from{opacity:.18;transform:translateY(17px) scale(.985)}to{opacity:1;transform:none}}
+@media(max-width:700px){body .ac-hero{padding:25px 0 60px}body .ac-pull{margin-top:-30px}body main.container{padding-inline:13px}body .portal-shell>.topbar,body .admin-shell>.topbar{padding:14px}body .portal-shell>.topbar .brand-title,body .admin-shell>.topbar .brand-title{font-size:21px!important}body .portal-summary{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}body .portal-summary .stat-card{min-height:78px;padding:10px}body .deadline-card{padding:13px}.ac-portal-sections button{font-size:.77rem;padding:6px}}
+@media(prefers-reduced-motion:reduce){body .ac-portal-motion{animation:none!important}body .progress-bar{transition:none}}
+</style></head>
 <body><a class="acx-skip" href="#contenido">Saltar al contenido</a>
 <div class="ac-top">
 <div class="ac-utility"><div class="ac-container">
@@ -517,7 +546,7 @@ main.container>.topbar:first-child{display:none!important}
  <div class="ac-utility-right"><a href="https://www.tiktok.com/@aulaceleste.educacion" target="_blank" rel="noopener">TikTok</a><a href="https://www.instagram.com/aula.celeste/" target="_blank" rel="noopener">Instagram</a></div>
 </div></div>
 <div class="ac-promo-bar">Estamos abriendo la reserva de cupos de acompañamiento 2027.<a href="https://aulaceleste.cl/reservas.html">Reserva tu cupo →</a></div>
-<header class="ac-site-header"><div class="ac-container ac-header-inner">
+<header class="ac-site-header ac-public-header"><div class="ac-container ac-header-inner">
  <a class="ac-brand" href="https://aulaceleste.cl/" aria-label="Aula Celeste, inicio"><img src="https://aulaceleste.cl/assets/logo-colibri-192.png" alt="Logo Aula Celeste" decoding="async"><span><span class="ac-brand-title">Aula Celeste</span><span class="ac-brand-sub">Educación que acompaña</span></span></a>
  <!--acx--><nav class="acx" aria-label="Navegación principal"><button type="button" class="acx-burger" aria-expanded="false" aria-label="Abrir o cerrar el menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menú</span></button><ul class="acx-list"><li class="acx-item acx-has"><button type="button" class="acx-link acx-toggle" aria-expanded="false" aria-haspopup="true">Servicios<svg class="acx-caret" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button><div class="acx-menu"><a href="https://aulaceleste.cl/asesoria-portafolio-docente.html">Asesoría de portafolio<small>Acompañamiento personalizado en tu evaluación docente</small></a><a href="https://aulaceleste.cl/#capacitaciones">Capacitaciones y formación<small>Talleres para docentes y establecimientos</small></a><a href="https://aulaceleste.cl/#historia">Quiénes somos<small>Trayectoria y forma de trabajo</small></a><a href="https://aulaceleste.cl/#solicitar">Escríbenos<small>Cuéntanos qué necesitas</small></a></div></li><li class="acx-item acx-has"><button type="button" class="acx-link acx-toggle" aria-expanded="false" aria-haspopup="true">Preparación ECEP<svg class="acx-caret" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button><div class="acx-menu"><a href="https://aulaceleste.cl/ecep.html">Guía de preparación<small>Cómo prepararte paso a paso</small></a><a href="https://aulaceleste.cl/ensayos.html">Ensayos interactivos<small>Practica con preguntas tipo ECEP</small></a></div></li><li class="acx-item acx-has"><button type="button" class="acx-link acx-toggle" aria-expanded="false" aria-haspopup="true">Recursos<svg class="acx-caret" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button><div class="acx-menu"><a href="https://aulaceleste.cl/recursos.html">Biblioteca de guías<small>Guías gratuitas en PDF y fuentes oficiales</small></a><a href="https://aulaceleste.cl/simulador-tramos.html">Simulador de tramos <span class="acx-tag">Gratis</span><small>Calcula tu posible tramo sin dar datos</small></a><a href="https://aulaceleste.cl/guia-tramos.html">Guía de tramos<small>Reconocimiento profesional explicado simple</small></a></div></li><li class="acx-item"><a class="acx-link acx-gold" href="https://aulaceleste.cl/reservas.html">Cupos 2027</a></li><li class="acx-item acx-end"><a class="acx-link acx-outline" href="https://aulaceleste.cl/portal/" aria-current="page">Portal Docente</a><a class="acx-link acx-cta" href="https://aulaceleste.cl/agenda/">Agendar asesoría</a><a class="acx-link acx-admin" href="#" rel="nofollow" title="Panel de administración" onclick="abrirLoginSup();return false;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Admin</a></li></ul></nav><!--/acx-->
 </div></header><section class="ac-hero"><div class="ac-container"><span class="ac-eyebrow"><i></i>Seguimiento portafolio 2026</span><h1>Portal <em>Docente</em></h1><p class="lead">Revisa el avance de tus módulos, tus pagos y tu carpeta de trabajo con Aula Celeste.</p><ul class="ac-hero-trust"><li>Acceso personal con tu clave</li><li>Carpeta de trabajo en Drive</li><li>Acompañamiento por WhatsApp</li></ul></div></section></div>
@@ -580,19 +609,19 @@ main.container>.topbar:first-child{display:none!important}
       <div id="portal-next-step" class="next-step">Cargando tu próximo paso...</div>
     </div>
 
-    <div id="portal-summary" class="portal-summary"></div>
+    <div id="portal-summary" class="portal-summary"></div><nav class="ac-portal-sections" hidden aria-label="Secciones de mi portal"><button type="button" data-portal-target="modules" aria-pressed="true">Mis módulos</button><button type="button" data-portal-target="drive" aria-pressed="false">Mi carpeta</button><button type="button" data-portal-target="payments" aria-pressed="false">Mis pagos</button></nav>
 
-    <div class="section-block">
+    <div class="section-block" data-portal-section="modules">
       <div class="section-kicker"><span>📘</span><span class="kicker-label">Mis módulos</span></div>
       <div id="portal-modulos" class="module-grid"></div>
     </div>
 
-    <div class="section-block">
+    <div class="section-block" data-portal-section="drive">
       <div class="section-kicker"><span>📁</span><span class="kicker-label">Drive</span></div>
       <div id="portal-drive"></div>
     </div>
 
-    <div class="section-block">
+    <div class="section-block" data-portal-section="payments">
       <div class="section-kicker"><span>💳</span><span class="kicker-label">Mis pagos</span></div>
       <div id="portal-pagos" class="pago-list"></div>
     </div>
@@ -1026,7 +1055,7 @@ function iniciarCuentaRegresiva(){
     if(!ids.every(id=>$(id))) return;
     if(diff<=0){
       $('cd-dias').textContent='0';$('cd-horas').textContent='0';$('cd-min').textContent='0';$('cd-seg').textContent='0';
-      $('deadline-status').textContent='Plazo finalizado';
+      $('portal-deadline').classList.add('ac-cycle-ended');$('deadline-status').textContent='Plazo finalizado';
       $('deadline-status').style.background='#fff1f1';$('deadline-status').style.color='var(--red)';$('deadline-status').style.borderColor='#efc1c1';
       return;
     }
@@ -1047,7 +1076,7 @@ function iniciarCuentaRegresivaAdmin(){
     const status=$('admin-deadline-status');
     if(diff<=0){
       $('admin-cd-dias').textContent='0';$('admin-cd-horas').textContent='0';$('admin-cd-min').textContent='0';$('admin-cd-seg').textContent='0';
-      if(status){status.textContent='Plazo finalizado';status.style.background='#fff1f1';status.style.color='var(--red)';status.style.borderColor='#efc1c1';}
+      $('admin-command').classList.add('ac-cycle-ended');if(status){status.textContent='Plazo finalizado';status.style.background='#fff1f1';status.style.color='var(--red)';status.style.borderColor='#efc1c1';}
       return;
     }
     const total=Math.floor(diff/1000), dias=Math.floor(total/86400), horas=Math.floor((total%86400)/3600), min=Math.floor((total%3600)/60), seg=total%60;
@@ -1115,7 +1144,7 @@ async function subirArchivoModulo(modulo,inputId,btn){
   btn.disabled=false;btn.textContent=old;
 }
 
-function show(id){['view-login','view-portal','view-admin'].forEach(x=>$(x).classList.add('hidden'));$(id).classList.remove('hidden')}
+function show(id){['view-login','view-portal','view-admin'].forEach(x=>$(x).classList.add('hidden'));$(id).classList.remove('hidden');document.body.classList.toggle('ac-portal-inside',id!=='view-login');}
 function abrir(id){$(id).classList.remove('hidden')}
 function cerrar(id){$(id).classList.add('hidden')}
 function toast(t){$('toast').textContent=t;$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),2500)}
@@ -1838,5 +1867,5 @@ if(!nav){var all=document.querySelectorAll('.acx');for(var k=0;k<all.length;k++)
 });
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){var all=document.querySelectorAll('.acx');for(var k=0;k<all.length;k++){all[k].classList.remove('open');closeAll(all[k]);}}});
 })();</script>
-</body>
+<script id="ac-portal-motion-v1">(()=>{const nav=document.querySelector('.ac-portal-sections');if(nav){nav.hidden=false;const select=key=>{document.querySelectorAll('[data-portal-section]').forEach(s=>s.hidden=s.dataset.portalSection!==key);nav.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.portalTarget===key)))};nav.addEventListener('click',e=>{const b=e.target.closest('[data-portal-target]');if(b)select(b.dataset.portalTarget)});select('modules')}if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const seen=new WeakSet(),io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);e.target.classList.add('ac-portal-motion');e.target.addEventListener('animationend',()=>e.target.classList.remove('ac-portal-motion'),{once:true})}}),{threshold:0});const scan=()=>document.querySelectorAll('#view-login,.deadline-card,.portal-summary .stat-card,.module-card,.pago-row,.gestion-kpis>*').forEach(el=>{if(!seen.has(el)){seen.add(el);io.observe(el)}});scan();let queued=false;new MutationObserver(rs=>{if(queued||!rs.some(r=>[...r.addedNodes].some(n=>n.nodeType===1)))return;queued=true;requestAnimationFrame(()=>{queued=false;scan()})}).observe(document.querySelector('main'),{childList:true,subtree:true})})();</script></body>
 </html>
