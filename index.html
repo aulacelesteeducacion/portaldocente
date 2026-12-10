@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
-<title>Portal Docente · Aula Celeste 2026</title>
+<title>Mi Aula Celeste · Portal Docente</title>
 <link rel="icon" type="image/png" href="https://aulaceleste.cl/assets/logo-colibri-192.png">
 <meta property="og:image" content="https://aulaceleste.cl/assets/logo-colibri-completo.png">
 <style>
@@ -538,6 +538,57 @@ body .ac-portal-motion{animation:acPortalEnter .65s cubic-bezier(.18,.8,.25,1) b
 @keyframes acPortalEnter{from{opacity:.18;transform:translateY(17px) scale(.985)}to{opacity:1;transform:none}}
 @media(max-width:700px){body .ac-hero{padding:25px 0 60px}body .ac-pull{margin-top:-30px}body main.container{padding-inline:13px}body .portal-shell>.topbar,body .admin-shell>.topbar{padding:14px}body .portal-shell>.topbar .brand-title,body .admin-shell>.topbar .brand-title{font-size:21px!important}body .portal-summary{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}body .portal-summary .stat-card{min-height:78px;padding:10px}body .deadline-card{padding:13px}.ac-portal-sections button{font-size:.77rem;padding:6px}}
 @media(prefers-reduced-motion:reduce){body .ac-portal-motion{animation:none!important}body .progress-bar{transition:none}}
+</style><style id="ac-portal-dashboard-v2">
+#view-portal{max-width:900px;margin-inline:auto;padding-bottom:28px}
+#view-portal .topbar{margin-bottom:14px!important;min-width:0}
+#view-portal .brand-title{overflow-wrap:anywhere}
+#view-portal .section-block{margin-top:12px}
+#view-portal .ac-home-panel{background:white;border:1px solid #dbe7ec;border-radius:20px;padding:18px;margin:12px 0;box-shadow:0 5px 18px #17395f09}
+#view-portal .ac-home-panel h2{font:700 1rem Poppins,Inter,sans-serif;letter-spacing:-.02em;margin-bottom:12px}
+#view-portal .ac-home-progress{background:linear-gradient(135deg,#e8f5fb,#f4fbf8);border:1px solid #cde5ed}
+#view-portal .ac-home-line{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+#view-portal .ac-home-line strong{font-size:clamp(22px,5vw,30px);color:#176a7e;font-variant-numeric:tabular-nums}
+#view-portal .ac-meter{height:9px;background:#dbe8ef;border-radius:999px;overflow:hidden;margin:8px 0}
+#view-portal .ac-meter>span{display:block;height:100%;background:linear-gradient(90deg,#176a7e,#5bb7ce);border-radius:inherit}
+#view-portal .ac-home-mod{display:flex;align-items:center;gap:12px;border:1px solid #e0ebef;border-radius:13px;padding:12px;margin:8px 0}
+#view-portal .ac-home-icon{flex:none;display:grid;place-items:center;background:#eaf7fb;color:#176a7e;border-radius:10px;width:38px;height:38px;font-weight:800}
+#view-portal .ac-home-mod>div:nth-child(2){flex:1;min-width:0;overflow-wrap:anywhere}
+#view-portal .ac-home-mod small,#view-portal .ac-home-muted{display:block;color:#536b80;font-size:12px;line-height:1.5;font-weight:600}
+#view-portal .ac-home-pay{background:#edf8f1;border-color:#cbe8d7}
+#view-portal .ac-home-pay .ac-home-line strong{color:#287c60}
+#view-portal .ac-home-pay .ac-meter>span{background:#369d80}
+#view-portal .ac-home-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#view-portal .ac-home-action{display:flex;align-items:flex-start;flex-direction:column;gap:7px;background:#fff;border:1px solid #dbe7ec;border-radius:15px;padding:15px;text-decoration:none;color:#17395f;cursor:pointer;font:700 14px Inter,sans-serif;text-align:left;min-width:0}
+#view-portal .ac-home-action:first-child{background:#f0ebf9;border-color:#ded4ef}
+#view-portal .ac-home-action:nth-child(2){background:#fdf4e1;border-color:#efe1bd}
+#view-portal .ac-home-action svg,#view-portal .ac-portal-sections svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#view-portal .ac-portal-sections{margin:12px 0;position:sticky;top:8px;z-index:5;box-shadow:0 4px 14px #17395f0d}
+#view-portal .ac-portal-sections button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0}
+#view-portal .ac-portal-sections button span{font-size:12px}
+#view-portal .finance-summary{grid-template-columns:repeat(3,minmax(0,1fr))}
+#view-portal .finance-summary .stat-card{padding:10px 5px;min-height:75px}
+#view-portal .finance-summary .stat-value{font-size:clamp(12px,3.4vw,20px);overflow-wrap:anywhere}
+#view-portal .pago-row{min-width:0;gap:8px}
+#view-portal .pago-row>div:first-child{min-width:0;overflow-wrap:anywhere}
+#view-portal .pago-right{flex:none}
+#view-portal .pago-value{font-size:clamp(14px,4vw,18px)}
+#view-portal .module-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+#view-portal .upload-box input{min-width:0;max-width:100%}
+#view-portal .ac-portal-sections button:focus-visible,#view-portal .ac-home-action:focus-visible{outline:3px solid #176a7e;outline-offset:2px}
+body.ac-portal-inside:has(#view-portal:not(.hidden)) .ac-footer{display:none}
+@media(max-width:700px){
+  #view-portal{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+  #view-portal .topbar{padding:16px!important;gap:12px;align-items:flex-start}
+  #view-portal .header-actions{width:100%;gap:7px;flex-wrap:wrap}
+  #view-portal .header-actions .btn{flex:1;min-width:0;font-size:12px;padding:9px 8px}
+  #view-portal .ac-home-panel{padding:14px;border-radius:17px;margin:10px 0}
+  #view-portal .ac-portal-sections{position:fixed;top:auto;bottom:0;left:0;right:0;z-index:80;margin:0;border-radius:18px 18px 0 0;padding:7px 9px calc(8px + env(safe-area-inset-bottom,0px));background:#fff;border-top:1px solid #dbe7ec;box-shadow:0 -6px 24px #17395f14}
+  #view-portal .ac-portal-sections button{min-height:51px;font-size:11px;padding:5px 2px}
+  #view-portal .ac-portal-sections button span{font-size:11px}
+  #view-portal .ac-portal-sections button[aria-pressed=true]{background:#e8f5fb;color:#176a7e;box-shadow:none}
+  #view-portal .module-card,#view-portal .pago-row{padding:12px}
+  #view-portal .badge{font-size:11px;padding:5px 7px}
+}
 </style></head>
 <body><a class="acx-skip" href="#contenido">Saltar al contenido</a>
 <div class="ac-top">
@@ -591,7 +642,7 @@ body .ac-portal-motion{animation:acPortalEnter .65s cubic-bezier(.18,.8,.25,1) b
       <div class="header-actions"><a class="btn btn-outline btn-small" target="_blank" rel="noopener" href="https://wa.me/56930166077?text=Hola%20Aula%20Celeste%2C%20necesito%20ayuda%20con%20mi%20portafolio%20docente.">💬 Contactar</a><button class="btn btn-outline btn-small" onclick="logout()">Cerrar sesión</button></div>
     </div>
 
-    <div id="portal-deadline" class="deadline-card">
+    <div id="portal-deadline" class="deadline-card" data-portal-section="modules">
       <div class="deadline-top">
         <div>
           <div class="deadline-title">⏳ Cuenta regresiva · Portafolio Docente 2026</div>
@@ -609,7 +660,7 @@ body .ac-portal-motion{animation:acPortalEnter .65s cubic-bezier(.18,.8,.25,1) b
       <div id="portal-next-step" class="next-step">Cargando tu próximo paso...</div>
     </div>
 
-    <div id="portal-summary" class="portal-summary"></div><nav class="ac-portal-sections" hidden aria-label="Secciones de mi portal"><button type="button" data-portal-target="modules" aria-pressed="true">Mis módulos</button><button type="button" data-portal-target="drive" aria-pressed="false">Mi carpeta</button><button type="button" data-portal-target="payments" aria-pressed="false">Mis pagos</button></nav>
+    <nav class="ac-portal-sections" hidden aria-label="Secciones de Mi Aula Celeste"><button type="button" data-portal-target="home" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-7 9 7v10H3zM9 20v-7h6v7"/></svg><span>Inicio</span></button><button type="button" data-portal-target="modules" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM8 9h8M8 13h8M8 17h5"/></svg><span>Módulos</span></button><button type="button" data-portal-target="drive" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h7l2 3h9v11H3z"/></svg><span>Carpeta</span></button><button type="button" data-portal-target="payments" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h4"/></svg><span>Pagos</span></button></nav><div class="section-block" data-portal-section="home"><div id="portal-summary" hidden></div><div id="portal-home" aria-live="polite"><div class="loading">Cargando tu espacio personal…</div></div><div class="ac-home-actions"><a class="ac-home-action" href="https://aulaceleste.cl/agenda/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4M17 3v4M3 10h18"/></svg>Mi agenda<small class="ac-home-muted">Solicitar una reunión</small></a><button class="ac-home-action" type="button" data-portal-jump="drive"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h7l2 3h9v11H3z"/></svg>Mis recursos<small class="ac-home-muted">Abrir mi carpeta privada</small></button></div></div>
 
     <div class="section-block" data-portal-section="modules">
       <div class="section-kicker"><span>📘</span><span class="kicker-label">Mis módulos</span></div>
@@ -1057,17 +1108,36 @@ function renderMejorasAdmin(){
   if(avisos) avisos.innerHTML='';
 }
 
+function acPortalPaid(x){return ['pagada','pagado','pagada totalmente','pagado totalmente'].includes(norm(x.estado))}
+function acPortalDate(x){const raw=String(x.vencimiento||x.fecha||'').trim();let m=raw.match(/^(\d{4})-(\d{2})-(\d{2})$/),y,mo,d;if(m){y=+m[1];mo=+m[2];d=+m[3]}else{m=raw.match(/^(\d{1,2})[\/-](\d{1,2})[\/-](\d{4})$/);if(!m)return null;y=+m[3];mo=+m[2];d=+m[1]}const dt=new Date(Date.UTC(y,mo-1,d));return dt.getUTCFullYear()===y&&dt.getUTCMonth()===mo-1&&dt.getUTCDate()===d?y*10000+mo*100+d:null}
+function acPortalToday(){const p=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Santiago',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());const get=k=>Number(p.find(x=>x.type===k).value);return get('year')*10000+get('month')*100+get('day')}
+function acPortalPayStatus(x){if(acPortalPaid(x))return 'Pagada';const state=norm(x.estado),date=acPortalDate(x);if(['vencida','vencido','atrasada','atrasado','morosa','moroso'].includes(state)||((state==='pendiente'||state==='')&&date!==null&&date<acPortalToday()))return 'Vencida';return x.estado||'Pendiente'}
+function acPortalPayBadge(x){const st=acPortalPayStatus(x);return '<span class="badge '+(st==='Pagada'?'done':st==='Vencida'?'late':'pending')+'">'+esc(st)+'</span>'}
+function acPortalClear(){
+  for(const id of ['portal-nombre','portal-sub','portal-summary','portal-home','portal-modulos','portal-drive','portal-pagos'])$(id).textContent='';
+  $('portal-home').innerHTML='<div class="loading">Cargando tu espacio personal…</div>';
+  $('portal-progress-bar').style.width='0%';$('portal-next-step').textContent='Cargando tu próximo paso…';
+}
+function acPortalRenderHome(mods,pagos,r){
+  const buckets=new Map();for(const task of mods){const name=String(task.modulo||task.mod||'Módulo');const key=name.match(/(?:m[oó]dulo\s*|^m\s*)([123])\b/i);const label=key?'Módulo '+key[1]:name;if(!buckets.has(label))buckets.set(label,[]);buckets.get(label).push(task)}
+  const modules=[...buckets].map(([name,items],i)=>{const n=items.filter(x=>norm(x.estado)==='entregado').length;return '<div class="ac-home-mod"><div class="ac-home-icon">'+(i+1)+'</div><div><b>'+esc(name)+'</b><small>'+n+' de '+items.length+' tareas entregadas</small></div><span class="badge '+(n===items.length?'done':n?'progress':'pending')+'">'+Math.round(100*n/items.length)+'%</span></div>'}).join('');
+  const hasTotal=pagos.some(x=>Number(x.montoTotal)>0),moneyPct=hasTotal?Math.max(0,Math.min(100,Math.round(100*r.pagado/r.totalPlan))):0;
+  const due=pagos.filter(x=>acPortalPayStatus(x)==='Vencida'),pending=pagos.filter(x=>!acPortalPaid(x)&&acPortalPayStatus(x)!=='Vencida').sort((a,b)=>(acPortalDate(a)||99999999)-(acPortalDate(b)||99999999)),next=due[0]||pending[0];
+  const payment=pagos.length?'<div class="ac-home-line"><span>'+(due.length?'Cuotas vencidas':next?'Próxima cuota':'Estado de pagos')+'</span><strong>'+(due.length?due.length:next?money(next.monto):'Al día')+'</strong></div>'+(due.length?'<small class="ac-home-muted">Consulta el detalle de tus cuotas vencidas.</small>':next?'<small class="ac-home-muted">'+esc(next.vencimiento||next.fecha||'Fecha por confirmar')+'</small>':'')+(hasTotal?'<div class="ac-meter"><span style="width:'+moneyPct+'%"></span></div><small class="ac-home-muted">'+money(r.pagado)+' abonados de '+money(r.totalPlan)+' · '+moneyPct+'%</small>':'<small class="ac-home-muted">Total contratado pendiente de confirmación.</small>'):'<small class="ac-home-muted">No hay cuotas registradas.</small>';
+  $('portal-home').innerHTML='<div class="ac-home-panel ac-home-progress"><div class="ac-home-line"><div><h2 style="margin:0">Mi avance</h2><small class="ac-home-muted">Progreso de tareas registradas</small></div><strong>'+ (mods.length?r.pct+'%':'—')+'</strong></div><div class="ac-meter" role="progressbar" aria-label="Tareas entregadas" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+r.pct+'"><span style="width:'+r.pct+'%"></span></div><small class="ac-home-muted">'+r.entregados+' de '+r.total+' tareas entregadas</small></div><div class="ac-home-panel"><h2>Mis módulos</h2>'+(modules||'<small class="ac-home-muted">Aún no hay módulos registrados.</small>')+'<button class="btn btn-outline btn-small" type="button" data-portal-jump="modules">Ver tareas y retroalimentación</button></div><div class="ac-home-panel ac-home-pay"><h2>Mi plan de pagos</h2>'+payment+'<button class="btn btn-outline btn-small" type="button" data-portal-jump="payments" style="margin-top:12px">Ver estado de cuenta</button></div>';
+}
 function calcularResumenPortal(mods,pagos){
   const total=mods.length, entregados=mods.filter(x=>norm(x.estado)==='entregado').length, enProceso=mods.filter(x=>norm(x.estado)==='en proceso').length;
   const pct=total?Math.round((entregados/total)*100):0;
   const totalPlan=Math.max(0,...pagos.map(x=>Number(x.montoTotal||0)));
-  const pagado=pagos.filter(x=>norm(x.estado).startsWith('pag')).reduce((a,x)=>a+Number(x.monto||0),0);
+  const pagado=pagos.filter(acPortalPaid).reduce((a,x)=>a+Number(x.monto||0),0);
   const saldo=Math.max(0,totalPlan-pagado);
   return {total,entregados,enProceso,pct,totalPlan,pagado,saldo};
 }
 function proximoPasoPortal(mods){
   const pendiente=mods.find(x=>norm(x.estado)==='en proceso')||mods.find(x=>norm(x.estado)==='pendiente')||mods.find(x=>norm(x.estado)==='atrasado');
-  if(!pendiente) return '✅ Tus módulos registrados están entregados. Revisa tus archivos y confirma que todo esté listo antes del cierre.';
+  if(!mods.length) return 'Aún no hay tareas registradas.';
+  if(!pendiente) return 'Revisa tus tareas y archivos registrados.';
   const nota=String(pendiente.notas||'').trim();
   return `🎯 Próximo paso: <b>${esc(pendiente.modulo||'Módulo')}</b> · ${esc(pendiente.tarea||'Continuar avance')}${nota?`<br><span style="font-weight:700;color:#6b7890">Retroalimentación: ${esc(nota)}</span>`:''}`;
 }
@@ -1138,9 +1208,9 @@ async function login(){
   try{
     const r=await api('login',{nombre,password});
     if(!r.ok) throw new Error(r.error||'Acceso incorrecto');
-    tokenActual=r.token||r.docId;
+    acPortalClear();tokenActual=r.token||r.docId;
     $('portal-nombre').textContent=(r.nombre||nombre).split(' ')[0];
-    $('portal-sub').textContent=(r.codigoNuevo||tokenActual)+' · '+(r.tipoServicio||'')+' · Portafolio 2026';
+    $('portal-sub').textContent=(r.codigoNuevo||tokenActual)+' · '+(r.tipoServicio||'')+' · Mi espacio personal';
     show('view-portal');
     await cargarPortal();
   }catch(e){
@@ -1150,6 +1220,7 @@ async function login(){
 }
 
 async function cargarPortal(){
+  const currentToken=tokenActual;if(!currentToken)return;
   $('portal-modulos').innerHTML='<div class="loading"><div class="spinner"></div>Cargando módulos...</div>';
   try{
     const [t,d,p]=await Promise.all([
@@ -1158,6 +1229,8 @@ async function cargarPortal(){
       api('getPagos',{token:tokenActual})
     ]);
 
+    if(tokenActual!==currentToken)return;
+    if([t,d,p].some(x=>!x||x.ok===false))throw new Error('No fue posible consultar los datos de tu portal. Intenta ingresar nuevamente.');
     const mods=t.tareas||t.data||[];
     $('portal-modulos').innerHTML=mods.length ? mods.map(x=>{
       const mod=x.modulo||x.mod||'Módulo';
@@ -1203,12 +1276,12 @@ async function cargarPortal(){
       statCard(resumen.entregados+'/'+resumen.total,'Módulos entregados','green'),
       statCard(money(resumen.saldo),'Saldo pendiente',resumen.saldo>0?'yellow':'green')
     ].join('');
-    renderAvisosPortal(mods,pagos,resumen);
+    renderAvisosPortal(mods,pagos,resumen);acPortalRenderHome(mods,pagos,resumen);
     $('portal-pagos').innerHTML=pagos.length ? `
       <div class="finance-summary">
-        ${statCard(money(resumen.totalPlan),'Plan contratado','blue')}
+        ${statCard(resumen.totalPlan>0?money(resumen.totalPlan):'No informado','Plan contratado','blue')}
         ${statCard(money(resumen.pagado),'Pagado','green')}
-        ${statCard(money(resumen.saldo),'Saldo','yellow')}
+        ${statCard(resumen.totalPlan>0?money(resumen.saldo):'No informado','Saldo','yellow')}
       </div>` + pagos.map(x=>`
       <div class="pago-row">
         <div>
@@ -1218,17 +1291,18 @@ async function cargarPortal(){
         </div>
         <div class="pago-right">
           <div class="pago-value">${money(x.monto)}</div>
-          ${badgeEstado((norm(x.estado).startsWith('pag')) ? 'Entregado' : 'Pendiente').replace('Entregado','Pagada')}
+          ${acPortalPayBadge(x)}
         </div>
       </div>
     `).join('') : '<div class="msg ok">No hay cuotas registradas.</div>';
     iniciarCuentaRegresiva();
   }catch(e){
-    $('portal-modulos').innerHTML=`<div class="msg error">${esc(e.message)}</div>`;
+    if(tokenActual!==currentToken)return;
+    acPortalClear();for(const id of ['portal-home','portal-modulos','portal-drive','portal-pagos'])$(id).innerHTML='<div class="msg error">No fue posible cargar tus datos. Vuelve a ingresar o contacta a Aula Celeste.</div>';
   }
 }
 
-function logout(){tokenActual=null;adminPwd=null;datosAdmin=null;datosGestion=null;if(countdownTimer)clearInterval(countdownTimer);if(adminCountdownTimer)clearInterval(adminCountdownTimer);show('view-login')}
+function logout(){tokenActual=null;acPortalClear();adminPwd=null;datosAdmin=null;datosGestion=null;if(countdownTimer)clearInterval(countdownTimer);if(adminCountdownTimer)clearInterval(adminCountdownTimer);show('view-login')}
 
 function abrirLoginSup(){
   $('inp-sup').value='';$('msg-sup').classList.add('hidden');abrir('modal-sup');
@@ -1822,5 +1896,5 @@ if(!nav){var all=document.querySelectorAll('.acx');for(var k=0;k<all.length;k++)
 });
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){var all=document.querySelectorAll('.acx');for(var k=0;k<all.length;k++){all[k].classList.remove('open');closeAll(all[k]);}}});
 })();</script>
-<script id="ac-portal-motion-v1">(()=>{const nav=document.querySelector('.ac-portal-sections');if(nav){nav.hidden=false;const select=key=>{document.querySelectorAll('[data-portal-section]').forEach(s=>s.hidden=s.dataset.portalSection!==key);nav.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.portalTarget===key)))};nav.addEventListener('click',e=>{const b=e.target.closest('[data-portal-target]');if(b)select(b.dataset.portalTarget)});select('modules')}if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const seen=new WeakSet(),io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);e.target.classList.add('ac-portal-motion');e.target.addEventListener('animationend',()=>e.target.classList.remove('ac-portal-motion'),{once:true})}}),{threshold:0});const scan=()=>document.querySelectorAll('#view-login,.deadline-card,.portal-summary .stat-card,.module-card,.pago-row,.gestion-kpis>*').forEach(el=>{if(!seen.has(el)){seen.add(el);io.observe(el)}});scan();let queued=false;new MutationObserver(rs=>{if(queued||!rs.some(r=>[...r.addedNodes].some(n=>n.nodeType===1)))return;queued=true;requestAnimationFrame(()=>{queued=false;scan()})}).observe(document.querySelector('main'),{childList:true,subtree:true})})();</script><script id="ac-portal-supervision-link">(()=>{function route(){if(location.hash==='#supervisar'&&typeof abrirLoginSup==='function'&&!document.getElementById('view-login').classList.contains('hidden'))abrirLoginSup()}window.addEventListener('hashchange',route);route()})();</script></body>
+<script id="ac-portal-motion-v1">(()=>{const nav=document.querySelector('.ac-portal-sections');if(nav){nav.hidden=false;const select=key=>{document.querySelectorAll('[data-portal-section]').forEach(s=>s.hidden=s.dataset.portalSection!==key);nav.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.portalTarget===key)))};nav.addEventListener('click',e=>{const b=e.target.closest('[data-portal-target]');if(b)select(b.dataset.portalTarget)});document.getElementById('view-portal').addEventListener('click',e=>{const b=e.target.closest('[data-portal-jump]');if(b)select(b.dataset.portalJump)});select('home')}if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const seen=new WeakSet(),io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);e.target.classList.add('ac-portal-motion');e.target.addEventListener('animationend',()=>e.target.classList.remove('ac-portal-motion'),{once:true})}}),{threshold:0});const scan=()=>document.querySelectorAll('#view-login,.deadline-card,.portal-summary .stat-card,.module-card,.pago-row,.gestion-kpis>*').forEach(el=>{if(!seen.has(el)){seen.add(el);io.observe(el)}});scan();let queued=false;new MutationObserver(rs=>{if(queued||!rs.some(r=>[...r.addedNodes].some(n=>n.nodeType===1)))return;queued=true;requestAnimationFrame(()=>{queued=false;scan()})}).observe(document.querySelector('main'),{childList:true,subtree:true})})();</script><script id="ac-portal-supervision-link">(()=>{function route(){if(location.hash==='#supervisar'&&typeof abrirLoginSup==='function'&&!document.getElementById('view-login').classList.contains('hidden'))abrirLoginSup()}window.addEventListener('hashchange',route);route()})();</script></body>
 </html>
