@@ -589,7 +589,38 @@ body.ac-portal-inside:has(#view-portal:not(.hidden)) .ac-footer{display:none}
   #view-portal .module-card,#view-portal .pago-row{padding:12px}
   #view-portal .badge{font-size:11px;padding:5px 7px}
 }
-</style><style id="ac-supervisor-switch-v1">#view-admin .ac-supervisor-switch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:8px 0 14px}#view-admin .ac-supervisor-switch a{display:flex;align-items:center;justify-content:center;gap:7px;padding:10px 5px;min-height:44px;background:#fff;border:1px solid #c8dce6;border-radius:12px;color:#17395f;text-decoration:none;text-align:center;font-size:12px;font-weight:700}#view-admin .ac-supervisor-switch svg{width:18px;height:18px;flex:none}@media(max-width:480px){#view-admin .ac-supervisor-switch a{flex-direction:column;gap:4px;font-size:11px}}</style></head>
+</style><style id="ac-supervisor-switch-v1">#view-admin .ac-supervisor-switch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:8px 0 14px}#view-admin .ac-supervisor-switch a{display:flex;align-items:center;justify-content:center;gap:7px;padding:10px 5px;min-height:44px;background:#fff;border:1px solid #c8dce6;border-radius:12px;color:#17395f;text-decoration:none;text-align:center;font-size:12px;font-weight:700}#view-admin .ac-supervisor-switch svg{width:18px;height:18px;flex:none}@media(max-width:480px){#view-admin .ac-supervisor-switch a{flex-direction:column;gap:4px;font-size:11px}}</style><style id="ac-workspace-recovery-v3">
+#view-admin{max-width:1200px;margin:auto;min-width:0}
+#view-admin [hidden]{display:none!important}
+#view-admin>.topbar{padding:14px!important;margin-bottom:10px!important}
+#view-admin .brand-title{font-size:clamp(20px,3vw,26px)!important}
+#view-admin #admin-command{padding:10px 14px;margin:0 0 8px}
+#view-admin #admin-command .progress-shell,#view-admin #admin-next-step{display:none}
+#view-admin #admin-command .deadline-title{font-size:15px}
+#view-admin #admin-command .deadline-sub{font-size:11px}
+#view-admin #admin-summary-top{margin-top:10px;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))}
+#view-admin #admin-summary-top .stat-card{min-height:72px;padding:10px 5px}
+#view-admin #admin-summary-top .stat-value{font-size:clamp(14px,3.4vw,23px);overflow-wrap:anywhere}
+#view-admin #admin-summary-top .stat-label{font-size:11px}
+#view-admin .ac-workspace-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(125px,1.3fr);gap:6px;overflow:visible;background:#e7f0f6;padding:6px;border-radius:14px;margin:12px 0}
+#view-admin .ac-workspace-tabs .gestion-tab{border-radius:10px;white-space:normal;min-width:0;margin:0;padding:9px 6px;font-size:13px;min-height:44px}
+.ac-more-work{display:flex;flex-direction:column;gap:2px;min-width:0;font-size:10px;font-weight:700;color:#536b80}
+.ac-more-work select{min-width:0;width:100%;min-height:35px;border:1px solid #c8dce6;border-radius:8px;background:white;color:#17395f;font:600 12px Inter,sans-serif}
+.ac-finance-fold,.ac-ops-more{background:white;border:1px solid #dbe7ec;border-radius:12px;padding:10px 12px;margin:4px 0}
+.ac-finance-fold summary,.ac-ops-more summary,#modal-d-body details summary{cursor:pointer;font-weight:750;color:#17395f}
+.ac-ops-actions,.ac-detail-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+#view-admin .smart-toolbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#view-admin .smart-toolbar .search-input{min-width:0;max-width:100%;width:100%}
+#view-admin .ac-ops-more{grid-column:1/-1}
+#view-admin .doc-row{padding:12px;gap:6px;margin-bottom:7px}
+#modal-d-body .section-panel{padding:12px;margin-top:10px}
+#modal-d-body .section-panel .panel-title,#modal-d-body details summary{margin-bottom:9px}
+#modal-d-body .detail-row{min-width:0;flex-wrap:wrap}
+#modal-d-body .detail-info{min-width:0;flex:1;overflow-wrap:anywhere}
+#modal-d-body .select{min-width:0;max-width:100%}
+#modal-d-body .loading{padding:10px;font-size:12px}
+@media(max-width:650px){#view-admin .ac-workspace-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}#view-admin .ac-more-work{grid-column:1/-1;flex-direction:row;align-items:center;gap:8px}#view-admin .ac-more-work select{flex:1}#view-admin .smart-toolbar{grid-template-columns:1fr}#view-admin .doc-main{min-width:0;gap:7px}#view-admin .doc-code{font-size:11px;padding:5px 7px}#view-admin .doc-name{font-size:14px}#view-admin .doc-sub{font-size:11px;overflow-wrap:anywhere}#view-admin .doc-chips{gap:4px}#view-admin .chip{font-size:10px;white-space:normal}#modal-d-body{padding:12px}#modal-d-body .mini-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}#modal-d-body .mini-stats .stat-card{padding:8px 3px;min-height:65px}#modal-d-body .mini-stats .stat-value{font-size:clamp(12px,4vw,18px);overflow-wrap:anywhere}#modal-d-body .detail-info{flex-basis:100%}}
+</style></head>
 <body><a class="acx-skip" href="#contenido">Saltar al contenido</a>
 <div class="ac-top">
 <div class="ac-utility"><div class="ac-container">
@@ -689,10 +720,10 @@ body.ac-portal-inside:has(#view-portal:not(.hidden)) .ac-footer{display:none}
       </div>
     </div>
 
-    <nav class="ac-supervisor-switch" aria-label="Herramientas de administración"><a href="https://aulaceleste.cl/admin.html#resumenGestion"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-7 9 7v10H3zM9 20v-7h6v7"/></svg>Centro de gestión</a><a href="https://aulaceleste.cl/admin.html#solicitudesGestion"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>Solicitudes 2027</a><a href="https://aulaceleste.cl/agenda/#supervisar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4M17 3v4M3 10h18"/></svg>Agenda privada</a></nav><div id="admin-command" class="deadline-card admin-command">
+    <div id="admin-command" class="deadline-card admin-command">
       <div class="deadline-top">
         <div>
-          <div class="deadline-title">⏳ Cuenta regresiva · Gestión Portafolio 2026</div>
+          <div class="deadline-title">Archivo Portafolio Docente 2026</div>
           <div class="deadline-sub">Cierre oficial: 10 de noviembre de 2026 · 23:59 hrs. · Vista exclusiva de supervisión</div>
         </div>
         <span id="admin-deadline-status" class="sync-pill">Plazo vigente</span>
@@ -709,23 +740,11 @@ body.ac-portal-inside:has(#view-portal:not(.hidden)) .ac-footer{display:none}
 
     <div id="admin-summary-top" class="portal-summary"></div>
 
-    <div class="section-block" style="margin-top:18px">
-      <div class="notice-item ok"><b>✅ Trabajo de Aula Celeste finalizado.</b> La producción y revisión comprometidas para este ciclo están cerradas. El panel queda disponible para consultar entregas registradas, archivos y pagos.</div>
-    </div>
+    
 
-    <div class="gestion-tabs">
-      <button class="gestion-tab active" data-gtab="resumen" onclick="cambiarVistaGestion('resumen',this)">🏠 Resumen</button>
-      <button class="gestion-tab" data-gtab="prioridades" onclick="cambiarVistaGestion('prioridades',this)">🚨 Prioridades</button>
-      <button class="gestion-tab" data-gtab="historial" onclick="cambiarVistaGestion('historial',this)">🧾 Historial de gestión</button>
-      <button class="gestion-tab" data-gtab="sinactividad" onclick="cambiarVistaGestion('sinactividad',this)">⏳ Sin actividad</button>
-      <button class="gestion-tab" data-gtab="operaciones" onclick="cambiarVistaGestion('operaciones',this);renderCentroOperaciones()">🧭 Operaciones</button>
-      <button class="gestion-tab" data-gtab="kanban" onclick="cambiarVistaGestion('kanban',this);renderKanban()">🗂️ Kanban</button>
-      <button class="gestion-tab" data-gtab="pagos" onclick="cambiarVistaGestion('pagos',this);renderCentroPagos()">💳 Pagos</button>
-      <button class="gestion-tab" data-gtab="productividad" onclick="cambiarVistaGestion('productividad',this);renderProductividad()">📈 Productividad</button>
-      <button class="gestion-tab" data-gtab="auditoria" onclick="cambiarVistaGestion('auditoria',this);cargarAuditoria()">🛡️ Auditoría</button>
-    </div>
+    <nav class="gestion-tabs ac-workspace-tabs" aria-label="Centro de trabajo del Portal Docente"><button type="button" class="gestion-tab active" data-gtab="resumen" aria-pressed="true" onclick="cambiarVistaGestion('resumen',this)">Docentes</button><button type="button" class="gestion-tab" data-gtab="operaciones" aria-pressed="false" onclick="cambiarVistaGestion('operaciones',this)">Operaciones</button><button type="button" class="gestion-tab" data-gtab="pagos" aria-pressed="false" onclick="cambiarVistaGestion('pagos',this)">Pagos</button><button type="button" class="gestion-tab" data-gtab="historial" aria-pressed="false" onclick="cambiarVistaGestion('historial',this)">Historial</button><label class="ac-more-work"><span>Más herramientas</span><select id="ac-work-more" aria-label="Más herramientas de supervisión" onchange="if(this.value)cambiarVistaGestion(this.value)"><option value="">Elegir vista</option><option value="prioridades">Prioridades</option><option value="sinactividad">Sin actividad</option><option value="kanban">Tablero de avance</option><option value="productividad">Productividad</option><option value="auditoria">Auditoría</option></select></label></nav>
 
-    <div id="admin-cierre" class="admin-deadline">
+    <div id="admin-cierre" class="admin-deadline" hidden>
       <div class="section-title small" style="margin-bottom:0">📅 Cierre Portafolio · 10/11/2026</div>
       <div class="helper-text" style="margin-top:5px">Vista exclusiva de supervisión para consultar el estado registrado de los portafolios.</div>
       <div id="admin-cierre-grid" class="admin-deadline-grid"></div>
@@ -734,9 +753,9 @@ body.ac-portal-inside:has(#view-portal:not(.hidden)) .ac-footer{display:none}
     <div id="gestion-loading" class="loading hidden"><div class="spinner"></div>Analizando portafolios, revisiones y Drive...</div>
 
     <div id="gestion-resumen" class="gestion-view">
-      <div id="gestion-kpis" class="gestion-kpis"></div>
+      <div id="gestion-kpis" class="gestion-kpis" hidden></div>
 
-      <div class="focus-board">
+      <div class="focus-board" hidden>
         <div class="focus-head">
           <div>
             <div class="focus-title">✅ Producción de Aula Celeste finalizada</div>
@@ -756,7 +775,7 @@ body.ac-portal-inside:has(#view-portal:not(.hidden)) .ac-footer{display:none}
       </div>
 
       <div class="section-block">
-        <div class="section-kicker"><span>💰</span><span class="kicker-label">Resumen financiero</span></div>
+        <details class="ac-finance-fold"><summary>Resumen financiero completo</summary>
 
         <div style="font-size:13px;font-weight:900;color:#5d759a;letter-spacing:.04em;margin:8px 0 12px">NEGOCIO COMPLETO</div>
         <div id="fin-negocio" class="stats-grid-4"></div>
@@ -764,7 +783,7 @@ body.ac-portal-inside:has(#view-portal:not(.hidden)) .ac-footer{display:none}
         <div style="font-size:13px;font-weight:900;color:#5d759a;letter-spacing:.04em;margin:24px 0 12px">NEGOCIO PORTAFOLIOS</div>
         <div id="fin-portafolio" class="stats-grid-4"></div>
 
-        <div id="fin-extra" class="stats-grid-3" style="margin-top:22px"></div>
+        <div id="fin-extra" class="stats-grid-3" style="margin-top:22px"></div></details>
       </div>
 
       <div class="section-block">
@@ -775,7 +794,7 @@ body.ac-portal-inside:has(#view-portal:not(.hidden)) .ac-footer{display:none}
         <div id="sequential-bar" class="sequential-bar hidden"></div>
         <div class="gestion-toolbar" style="margin-top:12px">
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-            <select id="admin-clasificacion" class="search-input" style="max-width:190px" onchange="renderAdmin()">
+            <input type="search" id="ac-doc-search" class="search-input" placeholder="Buscar por nombre o código" aria-label="Buscar docente" oninput="renderAdmin()"><select id="admin-clasificacion" class="search-input" style="max-width:190px" onchange="renderAdmin()">
               <option value="">Todas las clasificaciones</option>
               <option value="C">Confección (C)</option>
               <option value="M">Mixto (M)</option>
@@ -832,7 +851,7 @@ body.ac-portal-inside:has(#view-portal:not(.hidden)) .ac-footer{display:none}
       <div class="section-title small">⏳ Docentes sin actividad</div>
       <div class="helper-text" style="margin-bottom:12px">Sin archivos detectados en Drive y sin avance registrado en los módulos.</div>
       <div id="lista-sinactividad" class="priority-list"></div>
-
+    </div>
 
     <div id="gestion-operaciones" class="gestion-view hidden">
       <div class="section-title small">🧭 Centro de Operaciones · qué hacer hoy</div>
@@ -842,10 +861,10 @@ body.ac-portal-inside:has(#view-portal:not(.hidden)) .ac-footer{display:none}
         <select id="ops-riesgo" class="search-input" onchange="renderCentroOperaciones()"><option value="">Todos los riesgos</option><option>Crítico</option><option>Atención</option><option>En curso</option><option>Al día</option></select>
         <select id="ops-pago" class="search-input" onchange="renderCentroOperaciones()"><option value="">Todos los pagos</option><option value="pendiente">Con saldo</option><option value="aldia">Pago al día</option></select>
         <select id="ops-modulo" class="search-input" onchange="renderCentroOperaciones()"><option value="">Todos los avances</option><option value="0">0 entregados</option><option value="1">1 entregado</option><option value="2">2 entregados</option><option value="3">3 entregados</option></select>
-        <button class="btn btn-outline btn-small" onclick="seleccionarVisiblesOps(true)">☑ Seleccionar visibles</button>
+        <details class="ac-ops-more"><summary>Acciones avanzadas</summary><div class="ac-ops-actions"><button class="btn btn-outline btn-small" onclick="seleccionarVisiblesOps(true)">Seleccionar visibles</button>
         <button class="btn btn-outline btn-small" onclick="seleccionarVisiblesOps(false)">☐ Limpiar</button>
         <button class="btn btn-primary btn-small" onclick="accionMasivaResponsable()">👤 Asignar responsable</button>
-        <button class="btn btn-outline btn-small" onclick="exportarReporteCSV()">⬇ Exportar CSV</button>
+        <button class="btn btn-outline btn-small" onclick="exportarReporteCSV()">Exportar CSV</button></div></details>
       </div>
       <div id="ops-table" class="supervisor-table-wrap"></div>
     </div>
@@ -873,7 +892,6 @@ body.ac-portal-inside:has(#view-portal:not(.hidden)) .ac-footer{display:none}
       <div class="section-title small">🛡️ Auditoría del portal</div>
       <div class="helper-text" style="margin-bottom:12px">Registra cambios sensibles: módulos, cuotas, revisiones y cargas realizadas desde el portal.</div>
       <div id="auditoria-list"><div class="loading"><div class="spinner"></div>Cargando auditoría...</div></div>
-    </div>
     </div>
   </section>
 </main>
@@ -1171,13 +1189,12 @@ async function subirArchivoModulo(modulo,inputId,btn){
 
 function show(id){['view-login','view-portal','view-admin'].forEach(x=>$(x).classList.add('hidden'));$(id).classList.remove('hidden');document.body.classList.toggle('ac-portal-inside',id!=='view-login');}
 function abrir(id){$(id).classList.remove('hidden')}
-function cerrar(id){$(id).classList.add('hidden')}
+function cerrar(id){$(id).classList.add('hidden');if(id==='modal-detalle'){detalleActual=null;acDetailGeneration++;$('modal-d-body').textContent='';}}
 function toast(t){$('toast').textContent=t;$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),2500)}
 
 async function api(action,params={}){
   // Todo viaja por POST (cuerpo), nunca en la URL: así claves y tokens no quedan en historiales ni registros.
-  const r=await fetch(API,{method:'POST',body:JSON.stringify({action,...params})});
-  const txt=await r.text();
+  const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),25000);let txt;try{const r=await fetch(API,{method:'POST',body:JSON.stringify({action,...params}),signal:controller.signal,cache:'no-store'});if(!r.ok)throw Error('Servidor no disponible ('+r.status+')');txt=await r.text()}catch(e){if(e.name==='AbortError')throw Error('La consulta tardó demasiado. Puedes reintentar.');throw e}finally{clearTimeout(timer)}
   let j;try{j=JSON.parse(txt)}catch(e){throw new Error('Respuesta inválida del servidor')}
   if(j&&j.sesionExpirada&&tokenActual){toast('Tu sesión expiró. Ingresa nuevamente.');logout()}
   return aplicarCierreKarina(action,j)
@@ -1302,7 +1319,7 @@ async function cargarPortal(){
   }
 }
 
-function logout(){tokenActual=null;acPortalClear();adminPwd=null;datosAdmin=null;datosGestion=null;if(countdownTimer)clearInterval(countdownTimer);if(adminCountdownTimer)clearInterval(adminCountdownTimer);show('view-login')}
+function logout(){cerrar('modal-detalle');tokenActual=null;acPortalClear();adminPwd=null;datosAdmin=null;datosGestion=null;if(countdownTimer)clearInterval(countdownTimer);if(adminCountdownTimer)clearInterval(adminCountdownTimer);show('view-login')}
 
 function abrirLoginSup(){
   $('inp-sup').value='';$('msg-sup').classList.add('hidden');abrir('modal-sup');
@@ -1419,6 +1436,7 @@ function renderAdmin(){
   const clas=($('admin-clasificacion')||{}).value||'';
   const orden=($('admin-orden')||{}).value||'codigo';
   if(clas) lista=lista.filter(d=>String(d.docId||'').startsWith(clas+'-'));
+  const query=norm(($('ac-doc-search')||{}).value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'');if(query)lista=lista.filter(d=>norm([d.nombre,d.docId].join(' ')).normalize('NFD').replace(/[\u0300-\u036f]/g,'').includes(query));
 
   const gmap={};
   if(datosGestion) (datosGestion.docentes||[]).forEach(x=>gmap[x.docId]=x);
@@ -1480,6 +1498,7 @@ function listaAdminFiltrada(){
   let lista=(datosAdmin&&datosAdmin.docentes||[]).slice();
   const clas=($('admin-clasificacion')||{}).value||'';
   if(clas) lista=lista.filter(d=>String(d.docId||'').startsWith(clas+'-'));
+  const query=norm(($('ac-doc-search')||{}).value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'');if(query)lista=lista.filter(d=>norm([d.nombre,d.docId].join(' ')).normalize('NFD').replace(/[\u0300-\u036f]/g,'').includes(query));
   const num=s=>Number(String(s||'').split('-')[1]||9999);
   lista.sort((a,b)=>{
     const pa=String(a.docId||'').charAt(0), pb=String(b.docId||'').charAt(0);
@@ -1519,112 +1538,48 @@ async function refrescarAdmin(){
   if(r.ok){datosAdmin=r;renderAdmin();await cargarGestion();}
 }
 
-async function abrirDetalle(docId){
-  detalleActual=docId; abrir('modal-detalle');
-  $('modal-d-nombre').textContent='Cargando...';
-  $('modal-d-body').innerHTML='<div class="loading"><div class="spinner"></div>Cargando detalle...</div>';
 
+let acDetailGeneration=0;
+function acDetailSafeUrl(v){try{const u=new URL(v);return u.protocol==='https:'&&['drive.google.com','docs.google.com'].includes(u.hostname)?u.href:''}catch{return ''}}
+function abrirDetalle(docId){
+  if(!adminPwd||!datosAdmin)return;
+  const gen=++acDetailGeneration;detalleActual=docId;
   const d=(datosAdmin.docentes||[]).find(x=>x.docId===docId)||{};
   $('modal-d-nombre').textContent=d.nombre||docId;
-
-  try{
-    const [t,p,b,dr]=await Promise.all([
-      api('getTareas',{password:adminPwd,docId}),
-      api('getPagos',{password:adminPwd,docId}),
-      api('getBitacora',{password:adminPwd,docId}),
-      api('getDrive',{password:adminPwd,docId})
-    ]);
-
-    const tareas=t.tareas||[];
-    const pagos=p.pagos||[];
-    const ses=b.sesiones||[];
-    const driveUrl=dr.url||dr.link||dr.carpeta||'';
-
-    $('modal-d-body').innerHTML=`
-      ${esRetiroKarina(docId)?'<div class="msg ok">'+esc(cierreKarina)+'</div>':esCasoCerrado2026(docId)?'<div class="msg ok" style="margin:0 0 12px"><b>CASO CERRADO DEFINITIVAMENTE · Evaluación 2026.</b> Reprogramado para evaluación 2027. Se excluye del seguimiento operativo M1/M2/M3 de 2026; se conservan los antecedentes y el historial.</div>':''}
-      <div class="mini-stats">
-        ${statCard((d.pct||0)+'%','Avance','blue')}
-        ${statCard(money(d.pagado||0),'Pagado','green')}
-        ${statCard(money(d.pendiente||0),'Saldo','yellow')}
-      </div>
-      <div class="section-panel" style="margin-top:12px"><div class="panel-title">🧭 Resumen supervisor</div><div class="detail-list" style="margin-top:10px"><div class="detail-row"><div class="detail-info"><b>Riesgo operativo</b><div class="detail-sub">${riesgoDoc(d)}</div></div><span>${riesgoDot(riesgoDoc(d))}</span></div><div class="detail-row"><div class="detail-info"><b>Próxima acción sugerida</b><div class="detail-sub">${esc(accionDoc(d))}</div></div></div></div><div class="private-note"><b>🔒 Nota interna / responsable</b><div class="helper-text">Solo supervisión. Se guarda en Bitácora.</div><div class="grid2" style="margin-top:8px"><input id="nota-responsable" class="search-input" placeholder="Responsable"><input id="nota-interna" class="search-input" placeholder="Nota / próxima acción"></div><button class="btn btn-primary btn-small" style="margin-top:8px" onclick="guardarNotaInterna('${esc(docId)}')">Guardar nota interna</button></div></div>
-
-      <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:12px">
-        <div>${indiceSecuencia>=0?`<button class="btn btn-outline btn-small" onclick="moverSecuencia(-1)">← Anterior</button> <button class="btn btn-outline btn-small" onclick="moverSecuencia(1)">Siguiente →</button>`:''}</div>
-        <button class="btn btn-primary btn-small" onclick="abrirRevision('${esc(docId)}')">🧾 Registrar gestión</button>
-      </div>
-
-      <div class="section-panel">
-        <div class="panel-head">
-          <div class="panel-title">📘 Módulos</div>
-        </div>
-        <div class="detail-list">
-          ${tareas.length ? tareas.map(x=>`
-            <div class="detail-row">
-              <div class="detail-info">
-                <b>${esc(x.modulo||'Módulo')}</b>
-                <div class="detail-sub">${esc(x.tarea||'Sin detalle')}</div>
-              </div>
-              <select class="select" onchange="cambiarTarea('${esc(x.id)}',this.value)">
-                ${['Pendiente','En proceso','Entregado','Atrasado'].map(o=>`<option ${o===x.estado?'selected':''}>${o}</option>`).join('')}
-              </select>
-            </div>
-          `).join('') : '<div class="helper-text">Sin módulos registrados.</div>'}
-        </div>
-      </div>
-
-      <div class="section-panel">
-        <div class="panel-head">
-          <div class="panel-title">💳 Pagos</div>
-        </div>
-        <div class="detail-list">
-          ${pagos.length ? pagos.map(x=>`
-            <div class="detail-row">
-              <div class="detail-info">
-                <b>${esc(x.cuota||x.label||'Cuota')}</b>
-                <div class="detail-sub">${money(x.monto)} · ${esc(x.fecha||'Por definir')}</div>
-              </div>
-              <select class="select" onchange="cambiarCuota('${esc(x.id)}',this.value)">
-                <option ${x.estado==='Pendiente'?'selected':''}>Pendiente</option>
-                <option ${x.estado==='Pagada'?'selected':''}>Pagada</option>
-              </select>
-            </div>
-          `).join('') : '<div class="helper-text">Sin cuotas registradas.</div>'}
-        </div>
-      </div>
-
-      <div class="section-panel">
-        <div class="panel-head">
-          <div class="panel-title">📁 Drive</div>
-          ${driveUrl ? `<a class="btn btn-yellow btn-small" href="${esc(driveUrl)}" target="_blank">Ver carpeta Drive</a>` : ''}
-        </div>
-        <div class="helper-text">${driveUrl ? esc(d.nombre||docId) : 'No hay carpeta enlazada todavía.'}</div>
-      </div>
-
-      <div class="section-panel">
-        <div class="panel-head">
-          <div class="panel-title">🧾 Historial de gestión</div>
-        </div>
-
-        <div class="detail-list" style="margin-bottom:14px">
-          ${ses.length ? ses.map(s=>`
-            <div class="detail-row">
-              <div class="detail-info">
-                <b>${esc(s.fecha||'Sin fecha')} · ${esc(s.tipoRegistro||'Gestión')} · ${esc(s.modulo||'')}</b>
-                <div class="detail-sub">${esc(s.trabajado||'')}</div>
-                <div class="detail-sub">${s.responsable?`Responsable: ${esc(s.responsable)} · `:''}${esc(s.estadoGestion||s.estadoSesion||'')}</div>
-              </div>
-              <button class="btn btn-outline btn-small" onclick="borrarSesion('${esc(s.id)}')">Eliminar</button>
-            </div>
-          `).join('') : '<div class="helper-text">Sin registros de gestión.</div>'}
-        </div>
-
-
-      </div>
-    `;
-  }catch(e){
-    $('modal-d-body').innerHTML=`<div class="msg error">${esc(e.message)}</div>`;
+  const body=$('modal-d-body');
+  body.innerHTML=`
+    ${esRetiroKarina(docId)?'<div class="msg ok">'+esc(cierreKarina)+'</div>':esCasoCerrado2026(docId)?'<div class="msg ok">Caso cerrado 2026 · Se conservan los antecedentes.</div>':''}
+    <div class="mini-stats">${statCard((d.pct||0)+'%','Avance','blue')}${statCard(money(d.pagado||0),'Pagado','green')}${statCard(money(d.pendiente||0),'Saldo','yellow')}</div>
+    <div class="ac-detail-actions">${indiceSecuencia>=0?'<button class="btn btn-outline btn-small" data-detail-act="prev">Anterior</button><button class="btn btn-outline btn-small" data-detail-act="next">Siguiente</button>':''}<button class="btn btn-primary btn-small" data-detail-act="record">Registrar gestión</button></div>
+    <section class="section-panel"><div class="panel-title">Módulos</div><div id="ac-detail-tareas"></div></section>
+    <section class="section-panel"><div class="panel-title">Pagos</div><div id="ac-detail-pagos"></div></section>
+    <details class="section-panel"><summary>Carpeta Drive</summary><div id="ac-detail-drive"></div></details>
+    <details class="section-panel"><summary>Historial de gestión</summary><div id="ac-detail-bitacora"></div></details>
+    <details class="section-panel"><summary>Nota interna y responsable</summary><p class="helper-text">Solo supervisión. Se guarda en Bitácora.</p><div class="grid2"><input id="nota-responsable" class="search-input" placeholder="Responsable"><input id="nota-interna" class="search-input" placeholder="Nota / próxima acción"></div><button class="btn btn-primary btn-small" data-detail-act="note">Guardar nota</button></details>`;
+  abrir('modal-detalle');
+  const alive=()=>gen===acDetailGeneration&&detalleActual===docId&&!!adminPwd;
+  body.querySelectorAll('[data-detail-act]').forEach(b=>b.onclick=()=>{if(!alive())return;const k=b.dataset.detailAct;if(k==='prev')moverSecuencia(-1);if(k==='next')moverSecuencia(1);if(k==='record')abrirRevision(docId);if(k==='note')guardarNotaInterna(docId)});
+  const defs=[
+    ['tareas','getTareas',['tareas','data'],(arr)=>arr.map(x=>`<div class="detail-row"><div class="detail-info"><b>${esc(x.modulo||'Módulo')}</b><div class="detail-sub">${esc(x.tarea||'Sin detalle')}</div>${x.notas?'<div class="detail-sub">'+esc(x.notas)+'</div>':''}</div><select class="select" data-task="${esc(x.id)}" aria-label="Estado del módulo">${['Pendiente','En proceso','Entregado','Atrasado'].includes(x.estado)?'':'<option selected disabled>'+esc(x.estado||'Sin estado')+'</option>'}${['Pendiente','En proceso','Entregado','Atrasado'].map(o=>'<option '+(o===x.estado?'selected':'')+'>'+o+'</option>').join('')}</select></div>`).join(''),'Sin módulos registrados.'],
+    ['pagos','getPagos',['pagos','cuotas','data'],(arr)=>arr.map(x=>`<div class="detail-row"><div class="detail-info"><b>${esc(x.cuota||x.label||'Cuota')}</b><div class="detail-sub">${money(x.monto)} · ${esc(x.fecha||x.vencimiento||'Por definir')}</div>${x.notas?'<div class="detail-sub">'+esc(x.notas)+'</div>':''}</div><select class="select" data-payment="${esc(x.id)}" aria-label="Estado de cuota">${['Pendiente','Pagada'].includes(x.estado)?'':'<option selected disabled>'+esc(x.estado||'Sin estado')+'</option>'}<option ${x.estado==='Pendiente'?'selected':''}>Pendiente</option><option ${x.estado==='Pagada'?'selected':''}>Pagada</option></select></div>`).join(''),'Sin cuotas registradas.'],
+    ['drive','getDrive',null,(obj)=>{const u=acDetailSafeUrl(obj.url||obj.link||obj.carpeta);return u?'<a class="btn btn-outline btn-small" target="_blank" rel="noopener noreferrer" href="'+esc(u)+'">Abrir carpeta Drive</a>':'<p class="helper-text">Carpeta no disponible o enlace no reconocido.</p>'},''],
+    ['bitacora','getBitacora',['sesiones','data'],(arr)=>arr.map(x=>`<div class="detail-row"><div class="detail-info"><b>${esc(x.fecha||'Sin fecha')} · ${esc(x.tipoRegistro||'Gestión')}</b><div class="detail-sub">${esc(x.modulo||'')} · ${esc(x.trabajado||'')}</div><div class="detail-sub">${esc(x.responsable||'')} · ${esc(x.estadoGestion||x.estadoSesion||'')}</div></div><button class="btn btn-outline btn-small" data-session="${esc(x.id)}">Eliminar</button></div>`).join(''),'Sin registros de gestión.']
+  ];
+  async function load(def){
+    if(!alive())return;const [key,action,fields,render,empty]=def,el=$('ac-detail-'+key);if(!el)return;
+    el.innerHTML='<div class="loading">Consultando…</div>';
+    try{
+      const res=await api(action,{password:adminPwd,docId});if(!alive())return;
+      if(!res||res.ok===false)throw Error(res?.error||'Consulta no disponible');
+      let data=res;if(fields){const v=fields.map(k=>res[k]).find(Array.isArray);if(!v)throw Error('Respuesta sin registros verificables');data=v}
+      el.innerHTML='<div class="detail-list">'+(render(data)||'<p class="helper-text">'+empty+'</p>')+'</div>';
+      el.querySelectorAll('[data-task],[data-payment]').forEach(node=>node.onchange=async()=>{if(!alive())return;node.disabled=true;try{await (node.hasAttribute('data-task')?cambiarTarea(node.dataset.task,node.value):cambiarCuota(node.dataset.payment,node.value));}catch(e){toast(e.message||'No se pudo actualizar')}finally{if(alive())load(def)}});
+      el.querySelectorAll('[data-session]').forEach(node=>node.onclick=()=>{if(alive())borrarSesion(node.dataset.session)});
+    }catch(e){if(!alive())return;el.innerHTML='<p class="msg error">'+esc(e.message||'No fue posible consultar')+'</p><button type="button" class="btn btn-outline btn-small">Reintentar esta sección</button>';el.querySelector('button').onclick=()=>load(def)}
   }
+  // Cada sección se carga de forma independiente. Nunca bloquea la ficha completa.
+  defs.slice(0,2).forEach(load);
+  defs.slice(2).forEach(def=>{const el=$('ac-detail-'+def[0]),fold=el.closest('details');el.innerHTML='<p class="helper-text">Abre esta sección para consultar los registros.</p>';let started=false;fold.addEventListener('toggle',()=>{if(fold.open&&!started&&alive()){started=true;load(def)}})});
 }
 
 
@@ -1653,7 +1608,9 @@ function cambiarVistaGestion(tab,btn){
   document.querySelectorAll('.gestion-view').forEach(x=>x.classList.add('hidden'));
   const v=$('gestion-'+tab); if(v) v.classList.remove('hidden');
   document.querySelectorAll('.gestion-tab').forEach(x=>x.classList.remove('active'));
-  if(btn) btn.classList.add('active');
+  document.querySelectorAll('.gestion-tab').forEach(x=>{const active=x.dataset.gtab===tab;x.classList.toggle('active',active);x.setAttribute('aria-pressed',String(active))});
+  const more=$('ac-work-more');if(more)more.value=[...more.options].some(o=>o.value===tab)?tab:'';
+  if(tab==='operaciones')renderCentroOperaciones();if(tab==='pagos')renderCentroPagos();if(tab==='kanban')renderKanban();if(tab==='productividad')renderProductividad();if(tab==='auditoria')cargarAuditoria();
 }
 
 function priorityClass(p){
