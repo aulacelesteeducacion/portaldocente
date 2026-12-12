@@ -831,7 +831,7 @@ html.ac-portal-mobile #view-admin .ac-admin-return{font-size:13px;min-height:44p
         <div style="margin-top:10px"><span class="sync-pill"><span aria-hidden="true" class="ac-sync-dot"></span> Google Sheets y Drive</span></div>
       </div>
       <div class="header-actions">
-        <button class="btn btn-outline btn-small" onclick="logout()">Cerrar sesión</button>
+        <button class="btn btn-outline btn-small" onclick="acLogoutSupervision()">Cerrar sesión</button>
       </div>
     </div>
 
@@ -1128,6 +1128,9 @@ html.ac-portal-mobile #view-admin .ac-admin-return{font-size:13px;min-height:44p
 <script>
 const API = "https://script.google.com/macros/s/AKfycbzFznexW2eqD-Uj7UQxBi3hVyDFpRUsmYLknFnL_VjZWZF7gV0986r81yl9hdjiDi7a5w/exec";
 let tokenActual=null, adminPwd=null, datosAdmin=null, datosGestion=null, detalleActual=null;
+let acSharedAdmin=false,acSharedOpening=null;
+const acFromAdmin=()=>location.origin==='https://aulaceleste.cl'&&new URLSearchParams(location.search).get('origen')==='admin';
+async function acSharedRequest(body){const payload={...body};delete payload.password;const r=await fetch('/api/portfolio-admin',{method:'POST',credentials:'same-origin',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});const j=await r.json();if(r.status===401&&adminPwd&&acSharedAdmin){logout();toast('La sesión de Admin expiró. Vuelve a iniciar sesión.')}if(!r.ok)throw Error(j.error||'No se pudo validar la sesión de Admin.');return j;}
 let datosFocalizacion={items:[],porDoc:{},cargado:false};
 let secuenciaRevision=[], indiceSecuencia=-1;
 
@@ -1308,6 +1311,7 @@ function cerrar(id){$(id).classList.add('hidden');if(id==='modal-detalle'){detal
 function toast(t){$('toast').textContent=t;$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),2500)}
 
 async function api(action,params={}){
+  if(acSharedAdmin&&Object.prototype.hasOwnProperty.call(params,'password'))return aplicarCierreKarina(action,await acSharedRequest({action,...params}));
   // Todo viaja por POST (cuerpo), nunca en la URL: así claves y tokens no quedan en historiales ni registros.
   const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),25000);let txt;try{const r=await fetch(API,{method:'POST',body:JSON.stringify({action,...params}),signal:controller.signal,cache:'no-store'});if(!r.ok)throw Error('Servidor no disponible ('+r.status+')');txt=await r.text()}catch(e){if(e.name==='AbortError')throw Error('La consulta tardó demasiado. Puedes reintentar.');throw e}finally{clearTimeout(timer)}
   let j;try{j=JSON.parse(txt)}catch(e){throw new Error('Respuesta inválida del servidor')}
@@ -1315,6 +1319,7 @@ async function api(action,params={}){
   return aplicarCierreKarina(action,j)
 }
 async function apiPost(body){
+  if(acSharedAdmin&&Object.prototype.hasOwnProperty.call(body,'password'))return acSharedRequest(body);
   const r=await fetch(API,{method:'POST',body:JSON.stringify(body)});
   const txt=await r.text();
   try{return JSON.parse(txt)}catch(e){throw new Error('Respuesta inválida del servidor')}
@@ -1434,22 +1439,48 @@ async function cargarPortal(){
   }
 }
 
-function logout(){cerrar('modal-detalle');tokenActual=null;acPortalClear();adminPwd=null;datosAdmin=null;datosGestion=null;if(countdownTimer)clearInterval(countdownTimer);if(adminCountdownTimer)clearInterval(adminCountdownTimer);show('view-login')}
+function logout(){acSharedAdmin=false;cerrar('modal-detalle');tokenActual=null;acPortalClear();adminPwd=null;datosAdmin=null;datosGestion=null;if(countdownTimer)clearInterval(countdownTimer);if(adminCountdownTimer)clearInterval(adminCountdownTimer);show('view-login')}
 
 function abrirLoginSup(){
   $('inp-sup').value='';$('msg-sup').classList.add('hidden');abrir('modal-sup');
 }
 async function loginSup(){
+  acSharedAdmin=false;
   const pwd=$('inp-sup').value.trim(),m=$('msg-sup');
   try{
     const r=await api('admin',{password:pwd});
     if(!r.ok) throw new Error(r.error||'Clave incorrecta');
-    adminPwd=pwd;datosAdmin=r;cerrar('modal-sup');show('view-admin');renderAdmin();iniciarCuentaRegresivaAdmin();renderMejorasAdmin();await cargarGestion();
+    await acEnterSupervision(r,pwd);
   }catch(e){
     m.textContent=e.message;m.className='msg error';m.classList.remove('hidden');
   }
 }
 
+async function acEnterSupervision(r,credential){
+  adminPwd=credential;datosAdmin=r;$('inp-sup').value='';cerrar('modal-sup');show('view-admin');renderAdmin();iniciarCuentaRegresivaAdmin();renderMejorasAdmin();await cargarGestion();
+}
+async function acOpenSupervision(){
+  if(!$('view-admin').classList.contains('hidden'))return;
+  if(!acFromAdmin()){abrirLoginSup();return}
+  if(acSharedOpening)return acSharedOpening;
+  acSharedOpening=(async()=>{
+    acSharedAdmin=true;
+    try{
+      const r=await api('admin',{password:'linked-session'});
+      if(!r.ok)throw Error(r.error||'No se pudo validar el acceso.');
+      await acEnterSupervision(r,'linked-session');
+    }catch(e){
+      if(adminPwd&&acSharedAdmin)return;
+      acSharedAdmin=false;abrirLoginSup();
+      const m=$('msg-sup');m.textContent='No se pudo utilizar la sesión de Admin. '+(e.message||'')+' Puedes acceder con tu contraseña de supervisión.';m.className='msg error';m.classList.remove('hidden');
+    }
+  })();
+  try{await acSharedOpening}finally{acSharedOpening=null}
+}
+async function acLogoutSupervision(){
+  if(!acSharedAdmin){logout();return}
+  try{const r=await fetch('/api/admin',{method:'POST',credentials:'same-origin',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({accion:'session_logout'})});const j=await r.json();if(!j.ok&&r.status!==401)throw Error('No se pudo cerrar la sesión.');logout();location.replace('/admin.html')}catch(e){toast(e.message||'No se pudo cerrar la sesión.')}
+}
 function statCard(value,label,cls='blue'){
   return `<div class="stat-card ${cls}"><div class="stat-value">${value}</div><div class="stat-label">${label}</div></div>`;
 }
@@ -1972,7 +2003,7 @@ if(!nav){var all=document.querySelectorAll('.acx');for(var k=0;k<all.length;k++)
 });
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){var all=document.querySelectorAll('.acx');for(var k=0;k<all.length;k++){all[k].classList.remove('open');closeAll(all[k]);}}});
 })();</script>
-<script id="ac-portal-motion-v1">(()=>{const nav=document.querySelector('.ac-portal-sections');if(nav){nav.hidden=false;const select=key=>{document.querySelectorAll('[data-portal-section]').forEach(s=>s.hidden=s.dataset.portalSection!==key);nav.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.portalTarget===key)))};nav.addEventListener('click',e=>{const b=e.target.closest('[data-portal-target]');if(b)select(b.dataset.portalTarget)});document.getElementById('view-portal').addEventListener('click',e=>{const b=e.target.closest('[data-portal-jump]');if(b)select(b.dataset.portalJump)});select('home')}if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const seen=new WeakSet(),io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);e.target.classList.add('ac-portal-motion');e.target.addEventListener('animationend',()=>e.target.classList.remove('ac-portal-motion'),{once:true})}}),{threshold:0});const scan=()=>document.querySelectorAll('#view-login,.deadline-card,.portal-summary .stat-card,.module-card,.pago-row,.gestion-kpis>*').forEach(el=>{if(!seen.has(el)){seen.add(el);io.observe(el)}});scan();let queued=false;new MutationObserver(rs=>{if(queued||!rs.some(r=>[...r.addedNodes].some(n=>n.nodeType===1)))return;queued=true;requestAnimationFrame(()=>{queued=false;scan()})}).observe(document.querySelector('main'),{childList:true,subtree:true})})();</script><script id="ac-portal-supervision-link">(()=>{function route(){if(location.hash==='#supervisar'&&typeof abrirLoginSup==='function'&&!document.getElementById('view-login').classList.contains('hidden'))abrirLoginSup()}window.addEventListener('hashchange',route);route()})();</script><script id="ac-portal-mobile-v5-js">(()=>{const root=document.documentElement,p=new URLSearchParams(location.search),from=p.get('origen')==='admin'||location.hash==='#supervisar',forced=p.get('vista')==='movil';const narrow=matchMedia('(max-width:700px)');function fit(){const phone=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||navigator.userAgentData?.mobile===true||navigator.maxTouchPoints>0&&Math.min(screen.width,screen.height)<=700;const on=phone||forced||narrow.matches;root.classList.toggle('ac-portal-mobile',on);root.classList.toggle('ac-from-admin',from);root.style.removeProperty('--ac-portal-zoom')}fit();window.addEventListener('resize',fit,{passive:true});window.addEventListener('pageshow',fit);narrow.addEventListener('change',fit);function boot(){const main=document.querySelector('main.container');if(from&&main){const back=document.createElement('a');back.className='ac-admin-return';back.href='https://aulaceleste.cl/admin.html?vista=movil#resumenGestion';back.textContent='← Volver a Aula Celeste Admin';main.prepend(back);if(document.getElementById('view-admin').classList.contains('hidden')&&document.getElementById('view-portal').classList.contains('hidden')&&document.getElementById('modal-sup').classList.contains('hidden'))abrirLoginSup()}const paths=['M3 7h18M3 12h18M3 17h18','M3 19V5h18v14zM7 9h10M7 13h6','M3 6h18v12H3zM3 10h18','M12 3v9l5 3M12 3a9 9 0 1 0 9 9','M5 12h.01M12 12h.01M19 12h.01'];const tabs=[...document.querySelectorAll('#view-admin .ac-workspace-tabs .gestion-tab'),document.querySelector('#view-admin .ac-more-work')];tabs.forEach((b,i)=>{if(!b)return;const icon=document.createElementNS('http://www.w3.org/2000/svg','svg');icon.setAttribute('viewBox','0 0 24 24');icon.setAttribute('fill','none');icon.setAttribute('stroke','currentColor');icon.setAttribute('stroke-width','1.8');icon.setAttribute('stroke-linecap','round');icon.setAttribute('aria-hidden','true');const path=document.createElementNS(icon.namespaceURI,'path');path.setAttribute('d',paths[i]);icon.append(path);icon.style.cssText='width:20px;height:20px';b.prepend(icon);if(i===4)b.querySelector('span').textContent='Más'});function labels(){document.querySelectorAll('#view-admin .supervisor-table').forEach(t=>{const heads=[...t.querySelectorAll('thead th')].map(x=>x.textContent.trim());t.querySelectorAll('tbody tr').forEach(tr=>[...tr.cells].forEach((td,i)=>{td.dataset.acLabel=heads[i]||''}))})}labels();let pending=false;new MutationObserver(()=>{if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;labels()})}).observe(document.getElementById('view-admin'),{childList:true,subtree:true});document.querySelector('#view-admin .ac-workspace-tabs')?.addEventListener('click',e=>{if(e.target.closest('button'))window.scrollTo(0,0)});}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot()})();</script><script id="ac-cohort-v1-js">(()=>{'use strict';const root=$('view-admin');if(!root||root.dataset.acYearReady)return;root.dataset.acYearReady='1';
+<script id="ac-portal-motion-v1">(()=>{const nav=document.querySelector('.ac-portal-sections');if(nav){nav.hidden=false;const select=key=>{document.querySelectorAll('[data-portal-section]').forEach(s=>s.hidden=s.dataset.portalSection!==key);nav.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.portalTarget===key)))};nav.addEventListener('click',e=>{const b=e.target.closest('[data-portal-target]');if(b)select(b.dataset.portalTarget)});document.getElementById('view-portal').addEventListener('click',e=>{const b=e.target.closest('[data-portal-jump]');if(b)select(b.dataset.portalJump)});select('home')}if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const seen=new WeakSet(),io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);e.target.classList.add('ac-portal-motion');e.target.addEventListener('animationend',()=>e.target.classList.remove('ac-portal-motion'),{once:true})}}),{threshold:0});const scan=()=>document.querySelectorAll('#view-login,.deadline-card,.portal-summary .stat-card,.module-card,.pago-row,.gestion-kpis>*').forEach(el=>{if(!seen.has(el)){seen.add(el);io.observe(el)}});scan();let queued=false;new MutationObserver(rs=>{if(queued||!rs.some(r=>[...r.addedNodes].some(n=>n.nodeType===1)))return;queued=true;requestAnimationFrame(()=>{queued=false;scan()})}).observe(document.querySelector('main'),{childList:true,subtree:true})})();</script><script id="ac-portal-supervision-link">(()=>{function route(){if(location.hash==='#supervisar'&&typeof acOpenSupervision==='function'&&!document.getElementById('view-login').classList.contains('hidden'))acOpenSupervision()}window.addEventListener('hashchange',route);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',route,{once:true});else queueMicrotask(route)})();</script><script id="ac-portal-mobile-v5-js">(()=>{const root=document.documentElement,p=new URLSearchParams(location.search),from=p.get('origen')==='admin'||location.hash==='#supervisar',forced=p.get('vista')==='movil';const narrow=matchMedia('(max-width:700px)');function fit(){const phone=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||navigator.userAgentData?.mobile===true||navigator.maxTouchPoints>0&&Math.min(screen.width,screen.height)<=700;const on=phone||forced||narrow.matches;root.classList.toggle('ac-portal-mobile',on);root.classList.toggle('ac-from-admin',from);root.style.removeProperty('--ac-portal-zoom')}fit();window.addEventListener('resize',fit,{passive:true});window.addEventListener('pageshow',fit);narrow.addEventListener('change',fit);function boot(){const main=document.querySelector('main.container');if(from&&main){const back=document.createElement('a');back.className='ac-admin-return';back.href='https://aulaceleste.cl/admin.html?vista=movil#resumenGestion';back.textContent='← Volver a Aula Celeste Admin';main.prepend(back);if(document.getElementById('view-admin').classList.contains('hidden')&&document.getElementById('view-portal').classList.contains('hidden')&&document.getElementById('modal-sup').classList.contains('hidden'))acOpenSupervision()}const paths=['M3 7h18M3 12h18M3 17h18','M3 19V5h18v14zM7 9h10M7 13h6','M3 6h18v12H3zM3 10h18','M12 3v9l5 3M12 3a9 9 0 1 0 9 9','M5 12h.01M12 12h.01M19 12h.01'];const tabs=[...document.querySelectorAll('#view-admin .ac-workspace-tabs .gestion-tab'),document.querySelector('#view-admin .ac-more-work')];tabs.forEach((b,i)=>{if(!b)return;const icon=document.createElementNS('http://www.w3.org/2000/svg','svg');icon.setAttribute('viewBox','0 0 24 24');icon.setAttribute('fill','none');icon.setAttribute('stroke','currentColor');icon.setAttribute('stroke-width','1.8');icon.setAttribute('stroke-linecap','round');icon.setAttribute('aria-hidden','true');const path=document.createElementNS(icon.namespaceURI,'path');path.setAttribute('d',paths[i]);icon.append(path);icon.style.cssText='width:20px;height:20px';b.prepend(icon);if(i===4)b.querySelector('span').textContent='Más'});function labels(){document.querySelectorAll('#view-admin .supervisor-table').forEach(t=>{const heads=[...t.querySelectorAll('thead th')].map(x=>x.textContent.trim());t.querySelectorAll('tbody tr').forEach(tr=>[...tr.cells].forEach((td,i)=>{td.dataset.acLabel=heads[i]||''}))})}labels();let pending=false;new MutationObserver(()=>{if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;labels()})}).observe(document.getElementById('view-admin'),{childList:true,subtree:true});document.querySelector('#view-admin .ac-workspace-tabs')?.addEventListener('click',e=>{if(e.target.closest('button'))window.scrollTo(0,0)});}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot()})();</script><script id="ac-cohort-v1-js">(()=>{'use strict';const root=$('view-admin');if(!root||root.dataset.acYearReady)return;root.dataset.acYearReady='1';
 // Historical registry matched against the union of access, tracking, installment and receipt sheets on 2026-12-11.
 const masks={A:((1<<2)|(1<<5)|(1<<6)|(1<<7)|(1<<10)|(1<<11)|(1<<12)|(1<<13)),C:((1<<20)-2),M:14,R:((1<<12)-2)&~(1<<9)};
 function cohort(d){const id=String(d?.docId||d?.idPortal||'').trim().toUpperCase(),m=id.match(/^([ACMR])-(\d+)$/);if(!m||+m[2]<1)return null;const n=+m[2];return n<31&&(masks[m[1]]&(1<<n))?2026:2027}
