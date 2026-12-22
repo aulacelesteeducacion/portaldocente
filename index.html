@@ -2189,5 +2189,47 @@ function sync(){btn.hidden=root.dataset.acYear!=='2027';if(!adminPwd){ready=fals
 new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:['data-ac-year','class']});sync();
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
-})();</script></body>
+})();</script><script id="ac-planning-detail-v2">(function(){
+  // The source of truth for planning projects is the authenticated ADMIN endpoint.
+  // A legacy planning record is not a portfolio module or installment.
+  if(typeof abrirDetalle!=='function'||typeof acIsPlanning!=='function'||window.acPlanningDetailV2)return;
+  window.acPlanningDetailV2=true;
+  const original=abrirDetalle;
+  const key=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase().replace(/\s+/g,' ');
+  function node(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n}
+  function section(body,title){const s=node('section','section-panel');s.append(node('div','panel-title',title));body.append(s);return s}
+  function link(parent){const a=node('a','btn btn-outline btn-small','Abrir encargo en ADMIN');a.href='/admin.html#planificacionGestion';parent.append(a)}
+  async function openPlanning(docId,d){
+    if(!adminPwd||!datosAdmin)return;
+    const generation=++acDetailGeneration;detalleActual=docId;
+    const body=$('modal-d-body');body.replaceChildren();
+    $('modal-d-nombre').textContent=d.nombre||docId;
+    const status=node('p','helper-text','Consultando el registro de planificaciones…');body.append(status);abrir('modal-detalle');
+    const alive=()=>generation===acDetailGeneration&&detalleActual===docId&&!!adminPwd;
+    try{
+      const r=await fetch('/api/admin',{method:'POST',credentials:'same-origin',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({accion:'planning_read'})});
+      const result=await r.json();if(!alive())return;
+      if(r.status===401){status.textContent='Para consultar el encargo, inicia sesión en ADMIN y vuelve a abrir Mi Portafolio.';link(body);return}
+      if(!r.ok||!result.ok||!Array.isArray(result.projects))throw Error('No se pudieron consultar los encargos.');
+      const match=result.projects.filter(x=>key(x.client)===key(d.nombre));
+      if(match.length!==1){status.textContent='No hay una coincidencia única del encargo. Revisa el registro en ADMIN antes de modificar datos.';link(body);return}
+      const p=match[0],total=Number(p.total),prepared=Number(p.prepared),delivered=Number(p.delivered),paid=Number(p.paid),agreed=Number(p.agreed);
+      if(![total,prepared,delivered,paid,agreed].every(Number.isFinite)||[total,prepared,delivered,paid,agreed].some(n=>n<0)||delivered>prepared||prepared>total||paid>agreed)throw Error('El registro necesita revisión de ADMIN.');
+      body.replaceChildren();
+      const stats=node('div','mini-stats');stats.innerHTML=statCard(total?Math.round(delivered/total*100)+'%':'—','Entregados','blue')+statCard(money(paid),'Pagado','green')+statCard(money(agreed-paid),'Saldo','yellow');body.append(stats);
+      const info=section(body,'Entregables');info.append(node('p','',prepared+' de '+total+' documentos preparados · '+delivered+' de '+total+' entregados.'),node('p','helper-text','Estado del encargo: '+String(p.stage||'Sin estado')));
+      if(p.scope)info.append(node('p','detail-sub',String(p.scope)));
+      if(p.due)info.append(node('p','detail-sub','Fecha prevista: '+String(p.due)));
+      const pay=section(body,'Pagos');pay.append(node('p','', 'Valor acordado: '+money(agreed)),node('p','', 'Total registrado como pagado: '+money(paid)),node('p','', 'Saldo pendiente: '+money(agreed-paid)),node('p','helper-text','Datos del registro de encargos; no representa un listado de comprobantes bancarios.'));
+      const manage=section(body,'Gestionar encargo');manage.append(node('p','helper-text','El registro sincronizado de planificaciones es la fuente de estos datos. Los cambios se realizan en ADMIN.'));link(manage);
+    }catch(e){if(!alive())return;status.textContent='No fue posible consultar el registro. Reintenta desde ADMIN.';link(body)}
+  }
+  abrirDetalle=function(docId){
+    const d=(datosAdmin?.docentes||[]).find(x=>x.docId===docId);
+    if(!d||!acIsPlanning(d))return original.apply(this,arguments);
+    return openPlanning(docId,d);
+  };
+})();
+</script>
+</body>
 </html>
